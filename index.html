@@ -1868,19 +1868,37 @@
     .hero-video-fs .hero-inner { max-width: 860px; }
     .hero-video-fs .hero-title { font-size: clamp(44px, 4.4vw, 66px); line-height: 1.04; letter-spacing: -1.5px; margin-bottom: 26px; }
   }
-  /* Bloque mapa interactivo */
-  .mapa-cta { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:28px; align-items:center; background:radial-gradient(ellipse at 90% 10%,rgba(212,180,131,.16),transparent 55%),linear-gradient(135deg,var(--surface) 0%,var(--surface-hover) 100%); border:1px solid var(--border); border-left:3px solid var(--accent); border-radius:16px; padding:28px 32px; }
-  .mapa-cta .eyeb { font-size:11px; letter-spacing:2px; color:var(--accent); text-transform:uppercase; margin-bottom:6px; }
-  .mapa-cta h3 { font-family:'Fraunces',serif; font-weight:300; font-size:clamp(22px,2.8vw,32px); line-height:1.1; color:var(--ink); }
-  .mapa-cta h3 em { font-style:italic; color:var(--accent); }
-  .mapa-cta p { font-size:14px; color:var(--ink-muted); margin-top:8px; max-width:460px; }
-  .mapa-cta .go { display:inline-flex; align-items:center; gap:8px; margin-top:16px; padding:12px 24px; border-radius:100px; background:var(--accent); color:var(--bg); font-size:13px; font-weight:600; text-decoration:none; transition:all .3s var(--ease); }
-  .mapa-cta .go:hover { background:var(--accent-hot); transform:translateY(-2px); }
-  .mapa-chips { display:flex; flex-wrap:wrap; gap:8px; justify-content:flex-end; }
-  .mapa-chips a { display:inline-flex; align-items:center; gap:7px; padding:10px 16px; border-radius:100px; border:1px solid var(--border-strong); color:var(--ink); font-size:13.5px; text-decoration:none; transition:all .3s var(--ease); }
-  .mapa-chips a:hover { border-color:var(--accent); color:var(--accent); }
-  .mapa-chips i { width:8px; height:8px; border-radius:50%; display:inline-block; }
-  @media (max-width: 800px) { .mapa-cta { grid-template-columns:1fr; padding:22px; } .mapa-chips { justify-content:flex-start; } }
+  /* Tarjeta NUEVO en el hero */
+  .nuevo-card { background:rgba(20,26,46,.72); -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px); border:1px solid var(--border-strong); border-radius:20px; padding:18px; opacity:0; animation:fadeUp 1.2s var(--ease) .9s forwards; }
+  .nuevo-tag { display:inline-flex; align-items:center; gap:10px; font-size:11px; letter-spacing:3px; text-transform:uppercase; color:var(--accent); margin:2px 4px 10px; }
+  .nuevo-tag::before { content:''; width:8px; height:8px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 4px rgba(212,180,131,.2); }
+  .nuevo-item { display:flex; align-items:center; gap:14px; padding:12px; border-radius:14px; text-decoration:none; color:var(--ink); transition:background .3s var(--ease); }
+  .nuevo-item + .nuevo-item { border-top:1px solid var(--border); border-radius:0 0 14px 14px; }
+  .nuevo-item:hover { background:rgba(244,238,228,.05); }
+  .ni-ico { width:40px; height:40px; flex:none; border-radius:50%; border:1px solid var(--border-strong); display:grid; place-items:center; color:var(--accent); }
+  .ni-ico.teal { color:var(--accent-teal); }
+  .ni-ico svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+  .ni-txt { flex:1; min-width:0; }
+  .ni-txt b { display:block; font-family:'Fraunces',serif; font-weight:400; font-size:17px; line-height:1.2; }
+  .ni-txt small { display:block; font-size:12.5px; color:var(--ink-muted); margin-top:2px; }
+  .ni-arr { color:var(--ink-dim); transition:all .3s var(--ease); }
+  .nuevo-item:hover .ni-arr { color:var(--accent); transform:translateX(3px); }
+  .nuevo-chips { display:flex; flex-wrap:wrap; gap:6px; padding:8px 4px 2px 66px; }
+  .nuevo-chips a { font-size:12px; padding:6px 11px; border-radius:100px; border:1px solid var(--border-strong); color:var(--ink-muted); text-decoration:none; transition:all .3s var(--ease); }
+  .nuevo-chips a:hover { border-color:var(--accent); color:var(--accent); }
+  @media (min-width: 1000px) {
+    .hero-video-fs .hero-inner { grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); max-width:1240px; gap:56px; align-items:center; }
+    .hero-video-fs .hero-title { font-size:clamp(42px,3.9vw,62px); }
+  }
+  @media (max-width: 999px) {
+    .nuevo-card { margin-top:28px; max-width:520px; }
+  }
+  @media (max-width: 600px) {
+    .nuevo-card { padding:12px; }
+    .nuevo-item { padding:10px 8px; gap:12px; }
+    .ni-txt b { font-size:16px; }
+    .nuevo-chips { padding-left:8px; }
+  }
 </style>
 </head>
 <body>
@@ -1932,6 +1950,27 @@
         <span><strong>5.0 en Google</strong> · +100 viajeros felices</span>
       </a>
     </div>
+    <aside class="nuevo-card" aria-label="Herramientas nuevas">
+      <div class="nuevo-tag">Nuevo</div>
+      <a class="nuevo-item" href="/simulador">
+        <span class="ni-ico"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></span>
+        <span class="ni-txt"><b>Simulá tu viaje</b><small>Tu itinerario en 30 segundos</small></span>
+        <span class="ni-arr">→</span>
+      </a>
+      <a class="nuevo-item" href="/quiz">
+        <span class="ni-ico teal"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span>
+        <span class="ni-txt"><b>¿Qué tipo de viajero sos?</b><small>Juego de 6 preguntas · 1 minuto</small></span>
+        <span class="ni-arr">→</span>
+      </a>
+      <a class="nuevo-item" href="/mapa">
+        <span class="ni-ico"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+        <span class="ni-txt"><b>Conocé Argentina en el mapa</b><small>Qué hacer y cuándo ir en cada destino</small></span>
+        <span class="ni-arr">→</span>
+      </a>
+      <div class="nuevo-chips">
+        <a href="/mapa#nieve">Nieve</a><a href="/mapa#trekking">Trekking</a><a href="/mapa#vino">Vinos</a><a href="/mapa#fauna">Ballenas</a><a href="/mapa#fiestas">Fiestas</a>
+      </div>
+    </aside>
   </div>
   <div class="scroll-hint">
     <span>SCROLL</span>
@@ -1939,60 +1978,6 @@
   </div>
 </section>
 
-
-<section style="background:var(--bg);padding:0">
-  <div class="container" style="padding-top:0;padding-bottom:0">
-    <a href="/simulador" style="display:flex;align-items:center;justify-content:space-between;gap:20px;background:linear-gradient(135deg,var(--surface) 0%,var(--surface-hover) 100%);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:16px;padding:22px 32px;text-decoration:none;transition:all .3s var(--ease);margin:0 0 0" onmouseover="this.style.borderColor='var(--accent)';this.style.transform='translateY(-2px)'" onmouseout="this.style.borderColor='';this.style.transform=''">
-      <div style="display:flex;align-items:center;gap:16px">
-        <span style="font-size:28px">✨</span>
-        <div>
-          <div style="font-size:11px;letter-spacing:2px;color:var(--accent);text-transform:uppercase;margin-bottom:4px">NUEVO</div>
-          <div style="font-family:'Fraunces',serif;font-size:clamp(18px,2.5vw,24px);color:var(--ink);font-weight:300">Simulá tu viaje en <em style="font-style:italic;color:var(--accent)">30 segundos</em></div>
-          <div style="font-size:13px;color:var(--ink-muted);margin-top:3px">Elegí destino, mes y viajeros — mirá tu itinerario antes de cotizar</div>
-        </div>
-      </div>
-      <div style="flex-shrink:0;padding:12px 24px;border-radius:100px;background:var(--accent);color:var(--bg);font-size:13px;font-weight:600;white-space:nowrap">Probar →</div>
-    </a>
-  </div>
-</section>
-
-<section style="background:var(--bg);padding:0">
-  <div class="container" style="padding-top:12px;padding-bottom:0">
-    <a href="/quiz" style="display:flex;align-items:center;justify-content:space-between;gap:20px;background:linear-gradient(135deg,var(--surface) 0%,var(--surface-hover) 100%);border:1px solid var(--border);border-left:3px solid var(--accent-teal);border-radius:16px;padding:22px 32px;text-decoration:none;transition:all .3s var(--ease);margin:0" onmouseover="this.style.borderColor='var(--accent-teal)';this.style.transform='translateY(-2px)'" onmouseout="this.style.borderColor='';this.style.transform=''">
-      <div style="display:flex;align-items:center;gap:16px">
-        <span style="width:44px;height:44px;flex:none;border-radius:50%;border:1px solid var(--border-strong);display:flex;align-items:center;justify-content:center;color:var(--accent-teal)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span>
-        <div>
-          <div style="font-size:11px;letter-spacing:2px;color:var(--accent-teal);text-transform:uppercase;margin-bottom:4px">JUEGO · 1 MINUTO</div>
-          <div style="font-family:'Fraunces',serif;font-size:clamp(18px,2.5vw,24px);color:var(--ink);font-weight:300">¿No sabés a dónde ir? <em style="font-style:italic;color:var(--accent)">Descubrí qué tipo de viajero sos</em></div>
-          <div style="font-size:13px;color:var(--ink-muted);margin-top:3px">6 preguntas y te decimos tu perfil y tus destinos ideales</div>
-        </div>
-      </div>
-      <div style="flex-shrink:0;padding:12px 24px;border-radius:100px;border:1px solid var(--border-strong);color:var(--ink);font-size:13px;font-weight:600;white-space:nowrap">Jugar →</div>
-    </a>
-  </div>
-</section>
-
-<section style="background:var(--bg);padding:0">
-  <div class="container" style="padding-top:12px;padding-bottom:0">
-    <div class="mapa-cta">
-      <div>
-        <div class="eyeb">NUEVO · MAPA INTERACTIVO</div>
-        <h3>Conocé Argentina y sus <em>puntos turísticos</em></h3>
-        <p>Elegí qué querés vivir y cuándo viajás: el mapa te muestra a dónde ir, la mejor época para cada actividad, las fiestas y los findes largos.</p>
-        <a class="go" href="/mapa">Abrir el mapa →</a>
-      </div>
-      <div class="mapa-chips">
-        <a href="/mapa#nieve"><i style="background:#dfeaf5"></i>Nieve</a>
-        <a href="/mapa#trekking"><i style="background:#a3c46c"></i>Trekking</a>
-        <a href="/mapa#vino"><i style="background:#9b3d5a"></i>Vinos</a>
-        <a href="/mapa#fauna"><i style="background:#e0b04f"></i>Ballenas y fauna</a>
-        <a href="/mapa#glaciares"><i style="background:#7fd0e0"></i>Glaciares</a>
-        <a href="/mapa#playa"><i style="background:#5fb4d9"></i>Playa</a>
-        <a href="/mapa#fiestas"><i style="background:#f2c27b"></i>Fiestas y findes largos</a>
-      </div>
-    </div>
-  </div>
-</section>
 
 <section class="destinos" id="destinos">
   <div class="container">
