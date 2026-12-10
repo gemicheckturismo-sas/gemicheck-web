@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa interactivo de Argentina | Qué hacer y cuándo ir | Gemicheck</title>
+<meta name="description" content="Mapa interactivo de Argentina: elegí el mes y lo que te gusta y descubrí a dónde viajar, qué hacer en cada destino, la mejor época y armá tu ruta para cotizarla con Gemicheck.">
+<link rel="canonical" href="https://www.gemicheck.com.ar/mapa">
+<meta name="theme-color" content="#0a0e1a">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicons/favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gemicheck.com.ar/mapa">
+<meta property="og:title" content="Mapa interactivo de Argentina — Gemicheck">
+<meta property="og:description" content="Girá la ruleta, elegí tu mes ideal y armá tu ruta por Argentina. Te la cotizamos por WhatsApp.">
+<meta property="og:image" content="https://gemicheck.com.ar/images/og-image.jpg">
+<meta property="og:locale" content="es_AR">
+<meta property="og:site_name" content="Gemicheck">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: la web de GemiCheck: viaje curado, cálido, premium y cercano.
+   IDEA: un mapa de ruta vivo: el país es el índice, cada pin es una puerta y tu viaje se dibuja encima.
+   PICTURE: Argentina en azul noche con provincias bien marcadas, pines dorados, logo de agua y la ruta animada.
+   COLOUR and TYPE: tokens de gemicheck.com.ar: #0a0e1a, #f4eee4, dorado #d4b483, teal #4ec9a8; Fraunces 300 + Inter.
+   LAYOUT: nav, hero con video, barra de mes e intereses, mapa sticky + ficha, barra flotante de viaje y pasaporte. */
+:root{color-scheme:dark;--bg:#0a0e1a;--bg2:#0f1424;--sf:#141a2e;--sf2:#1a2038;--ink:#f4eee4;--mut:#8b8fa0;--dim:#6a6e80;--ac:#d4b483;--ac2:#e8c89a;--tl:#4ec9a8;--bd:rgba(244,238,228,.08);--bd2:rgba(244,238,228,.16);--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:300;line-height:1.02;margin:0;text-wrap:balance;letter-spacing:-.02em}
+em{font-style:italic;color:var(--ac)}
+button,input{font:inherit;color:inherit}a{color:inherit}
+:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+[hidden]{display:none!important}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:0 20px;border-radius:100px;border:1px solid var(--bd2);background:transparent;text-decoration:none;cursor:pointer;font-size:14px;font-weight:500;transition:all .3s var(--ease);white-space:nowrap}
+.pill:hover{border-color:var(--ac);color:var(--ac)}
+.pill.pri{background:var(--ac);border-color:var(--ac);color:var(--bg)}.pill.pri:hover{background:var(--ac2);color:var(--bg);transform:translateY(-2px)}
+.pill svg{width:16px;height:16px;flex:none}
+.eye{font-size:12px;letter-spacing:3px;color:var(--ac);display:flex;align-items:center;gap:12px;text-transform:uppercase}
+.eye::before{content:"";width:40px;height:1px;background:var(--ac)}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px max(4vw,16px);max-width:1400px;margin:0 auto}
+.nav img{height:34px;width:auto;display:block}
+.nav .r{display:flex;gap:10px}
+.hero{position:relative;overflow:hidden;padding:112px max(4vw,16px) 36px;border-bottom:1px solid var(--bd)}
+.hero video,.hero .ov{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero video{opacity:.38}
+.hero .ov{background:linear-gradient(180deg,rgba(10,14,26,.5),rgba(10,14,26,.2) 40%,var(--bg)),radial-gradient(ellipse at top right,rgba(212,180,131,.18),transparent 55%)}
+.hin{position:relative;max-width:1400px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px 60px;align-items:end}
+.hin>*{animation:up 1s var(--ease) both}
+.hin h1{font-size:clamp(42px,6.4vw,88px);margin:20px 0 18px}
+.hin p{color:var(--mut);font-size:18px;max-width:480px;margin:0}
+.srch{position:relative}
+.srch input{width:100%;height:60px;border-radius:100px;border:1px solid var(--bd2);background:rgba(20,26,46,.82);backdrop-filter:blur(14px);padding:0 22px 0 54px;font-size:16px;transition:border-color .3s}
+.srch input:focus{border-color:var(--ac);outline:none}
+.srch>svg{position:absolute;left:22px;top:20px;width:20px;height:20px;stroke:var(--ac)}
+.sug{position:absolute;z-index:20;left:0;right:0;top:66px;background:var(--sf);border:1px solid var(--bd2);border-radius:20px;padding:6px;box-shadow:0 40px 80px -20px #000a;display:none;max-height:340px;overflow:auto}
+.sug.on{display:block}
+.sug button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;padding:8px 10px;border-radius:14px;cursor:pointer;min-height:52px}
+.sug button.hi,.sug button:hover{background:var(--sf2)}
+.sug img,.sug .ph{width:42px;height:42px;border-radius:10px;object-fit:cover;flex:none;background:var(--sf2)}
+.sug b{font-weight:500;display:block;line-height:1.3}.sug small{color:var(--mut);font-size:13px}
+.hact{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+@media(max-width:860px){.hin{grid-template-columns:minmax(0,1fr)}.nav .r .hide{display:none}}
+</style>
+<nav class="nav">
+  <a href="/" aria-label="GemiCheck Turismo"><img src="../images/logo.png" alt="GemiCheck · Tu viaje listo"></a>
+  <div class="r"><a class="pill hide" href="/">gemicheck.com.ar</a><a class="pill" id="navWa" href="#" target="_blank" rel="noopener">Hablá con un asesor</a></div>
+</nav>
+<header class="hero">
+  <video src="../images/hero-video.mp4" autoplay muted loop playsinline aria-hidden="true"></video><div class="ov"></div>
+  <div class="hin">
+    <div>
+      <div class="eye">Mapa interactivo · 16 destinos</div>
+      <h1>Argentina, <em>a un toque.</em></h1>
+      <p>Elegí cuándo viajás y qué te gusta: el mapa te muestra a dónde ir, qué hacer y te arma la ruta para cotizarla.</p>
+    </div>
+    <div style="animation-delay:.2s">
+      <div class="srch">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        <input id="q" type="search" placeholder="Buscá “Mendoza”, “ballenas”, “nieve”…" autocomplete="off" aria-label="Buscar destino o actividad">
+        <div class="sug" id="sug" role="listbox"></div>
+      </div>
+      <div class="hact"><button class="pill pri" id="spin" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v4M21 12h-4M12 21v-4M3 12h4"/></svg>Sorprendeme</button><button class="pill" type="button" data-home>Ver todos los destinos</button></div>
+    </div>
+  </div>
+</header>
+
+<style>
+.ctl{position:sticky;top:0;z-index:15;background:rgba(10,14,26,.88);backdrop-filter:blur(20px);border-bottom:1px solid var(--bd)}
+.ctl .in{max-width:1400px;margin:0 auto;padding:10px max(4vw,16px);display:flex;gap:10px 28px;align-items:center;flex-wrap:wrap}
+.grp{display:flex;align-items:center;gap:10px;min-width:0;max-width:100%}
+.grp>span{font-size:13px;color:var(--mut);white-space:nowrap}
+.rail{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.rail::-webkit-scrollbar{display:none}
+.ch{flex:none;height:38px;min-width:44px;padding:0 13px;border-radius:100px;border:1px solid var(--bd2);background:transparent;cursor:pointer;font-size:13.5px;display:inline-flex;align-items:center;gap:7px;transition:all .25s var(--ease)}
+.ch:hover{border-color:var(--ac)}
+.ch i{width:8px;height:8px;border-radius:50%}
+.ch[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:var(--bg);font-weight:600}
+.ch.m[aria-pressed=true]{background:var(--tl);border-color:var(--tl)}
+@media(max-width:600px){.grp{flex-direction:column;align-items:flex-start;gap:4px;width:100%}.grp>span{font-size:12px}.ctl .in{gap:8px}}
+</style>
+<div class="ctl"><div class="in">
+  <div class="grp"><span>¿Cuándo viajás?</span><div class="rail" id="months"></div></div>
+  <div class="grp"><span>Te gusta</span><div class="rail" id="chips"></div></div>
+</div></div>
+
+<style>
+.wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;padding:24px max(4vw,16px) 120px;max-width:1400px;margin:0 auto;align-items:start}
+.mapbox{position:sticky;top:76px;height:calc(100vh - 92px);min-height:560px;max-height:1000px;border:1px solid var(--bd);border-radius:28px;overflow:hidden;background:radial-gradient(ellipse at 85% 15%,rgba(212,180,131,.12),transparent 50%),radial-gradient(ellipse at 10% 90%,rgba(78,201,168,.08),transparent 50%),var(--bg2)}
+.mapbox::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(244,238,228,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(244,238,228,.035) 1px,transparent 1px);background-size:44px 44px;pointer-events:none}
+#map{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:manipulation}
+.prov{fill:#182040;stroke:rgba(244,238,228,.5);stroke-width:1.15;stroke-linejoin:round;transition:fill .3s;cursor:pointer}
+.prov.has{fill:#212a50}
+.prov:hover{fill:#2c3765}
+.prov.sel{fill:rgba(212,180,131,.32);stroke:var(--ac);stroke-width:1.8}
+.prov.mal{cursor:default}
+.wm{opacity:.13;pointer-events:none}
+.lbl{font-family:Fraunces,serif;font-style:italic;fill:var(--mut);pointer-events:none}
+.route{fill:none;stroke:var(--ac);stroke-width:2.4;stroke-dasharray:7 7;animation:dash 1.2s linear infinite;pointer-events:none}
+@keyframes dash{to{stroke-dashoffset:-28}}
+.num{fill:var(--ac)}.numt{fill:var(--bg);font-weight:700;text-anchor:middle;font-family:Inter,sans-serif;pointer-events:none}
+.pin{cursor:pointer;animation:drop .7s var(--ease) both;animation-delay:var(--d)}
+@keyframes drop{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+.pin .dot{fill:var(--ac);stroke:var(--bg);transition:fill .3s}
+.pin .halo{fill:var(--ac);opacity:0;pointer-events:none;transform-box:fill-box;transform-origin:center}
+.pin text{font-family:Inter,sans-serif;font-weight:600;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-linejoin:round;pointer-events:none;transition:opacity .3s}
+.pin.minor text{opacity:0}
+.zoomed .pin text,.pin:hover text,.pin.sel text{opacity:1!important}
+.pin.ideal .dot,.pin.ideal .halo{fill:var(--tl)}
+.pin.ideal .halo{animation:pulse 2.4s ease-out infinite}
+.pin.sel .halo,.pin.hot .halo{animation:pulse 1.4s ease-out infinite}
+.pin.hot .dot{fill:#fff}
+.pin.dim{opacity:.16}
+.pin:focus{outline:none}.pin:focus-visible .dot{stroke:var(--ink)}
+@keyframes pulse{0%{opacity:.55;transform:scale(1)}100%{opacity:0;transform:scale(3.6)}}
+.mui{position:absolute;display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:12.5px;color:var(--mut)}
+.leg{left:16px;top:14px;background:rgba(10,14,26,.7);backdrop-filter:blur(10px);border:1px solid var(--bd);border-radius:100px;padding:6px 12px}
+.leg i{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:5px}
+.zo{right:14px;top:12px}
+.zo button{min-height:40px;padding:0 14px;font-size:13px;background:rgba(10,14,26,.8);backdrop-filter:blur(10px)}
+.rinfo{left:14px;right:14px;bottom:14px;justify-content:space-between;background:rgba(20,26,46,.92);backdrop-filter:blur(10px);border:1px solid var(--bd2);border-radius:18px;padding:8px 8px 8px 16px;color:var(--ink);font-size:14px;transform:translateY(160%);transition:transform .5s var(--ease)}
+.rinfo.on{transform:none}
+.rinfo b{color:var(--ac);font-weight:600}
+.prev{position:absolute;z-index:6;width:230px;background:var(--sf);border:1px solid var(--bd2);border-radius:18px;overflow:hidden;box-shadow:0 30px 60px -20px #000c;pointer-events:none;opacity:0;transform:translateY(6px);transition:opacity .2s,transform .2s}
+.prev.on{opacity:1;transform:none}
+.prev .im{height:112px;background:var(--sf2)}
+.prev .im img,.prev .im svg{width:100%;height:100%;object-fit:cover;display:block}
+.prev div.t{padding:10px 14px 12px}
+.prev b{font-family:Fraunces,serif;font-weight:500;font-size:18px;display:block;line-height:1.15}
+.prev small{color:var(--mut);font-size:13px;display:block;margin-top:3px;line-height:1.35}
+.prev .bd{display:inline-block;margin-top:6px;font-size:12px;color:var(--tl);font-weight:600}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}.mapbox{position:relative;top:0;height:72vh;min-height:460px}.prev{display:none}}
+</style>
+<main class="wrap">
+  <div class="mapbox" id="mapbox">
+    <svg id="map" role="img" aria-label="Mapa de Argentina con destinos turísticos"></svg>
+    <div class="mui leg"><span><i style="background:var(--ac)"></i>Destino</span><span id="legM" hidden><i style="background:var(--tl)"></i>Temporada ideal</span></div>
+    <div class="mui zo"><button class="pill" id="zout" type="button" hidden>Ver todo el país</button></div>
+    <div class="mui rinfo" id="rinfo"><span id="rtxt"></span><button class="pill pri" type="button" data-open style="min-height:40px">Ver mi viaje</button></div>
+    <div class="prev" id="prev"></div>
+  </div>
+
+<style>
+.panel{min-height:500px}
+.gal{position:relative;border-radius:28px;overflow:hidden;background:var(--sf)}
+.gs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;aspect-ratio:16/10}
+.gs::-webkit-scrollbar{display:none}
+.gs>*{flex:0 0 100%;scroll-snap-align:start;width:100%;height:100%;object-fit:cover;display:block}
+.gal .cap{position:absolute;left:0;right:0;bottom:0;padding:70px 26px 22px;background:linear-gradient(transparent,rgba(10,14,26,.92));pointer-events:none}
+.gal .cap .eye{font-size:11px}
+.gal h2{font-size:clamp(36px,4.6vw,60px);margin-top:10px}
+.gnav{position:absolute;top:16px;right:16px;display:flex;gap:6px}
+.gnav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--bd2);background:rgba(10,14,26,.6);backdrop-filter:blur(10px);cursor:pointer;font-size:20px}
+.gnav button:hover{border-color:var(--ac);color:var(--ac)}
+.dots{position:absolute;left:26px;top:24px;display:flex;gap:6px}
+.dots i{width:22px;height:3px;border-radius:3px;background:rgba(244,238,228,.3);transition:background .3s}
+.dots i.on{background:var(--ac)}
+.tagl{font-family:Fraunces,serif;font-size:clamp(20px,2vw,24px);font-style:italic;color:var(--ac2);margin:22px 0 0}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--bd);border:1px solid var(--bd);border-radius:20px;overflow:hidden;margin-top:18px}
+.facts div{background:var(--sf);padding:14px 16px}
+.facts small{display:block;color:var(--mut);font-size:12.5px}
+.facts b{font-weight:500;font-size:15px}
+.cal{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;margin-top:14px}
+.cal span{text-align:center;font-size:12px;padding:8px 0 6px;border-radius:10px;background:var(--sf);color:var(--dim);border:1px solid transparent}
+.cal span.ok{background:rgba(78,201,168,.16);color:var(--tl);font-weight:600}
+.cal span.cur{border-color:var(--ink)}
+.calk{font-size:13px;color:var(--mut);margin-top:6px}
+.acts-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:34px 0 14px}
+.acts-h h3{font-size:30px}.acts-h small{color:var(--mut);font-size:14px}
+.dact{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.act{position:relative;background:var(--sf);border:1px solid var(--bd);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:8px;transition:border-color .3s,transform .3s var(--ease);animation:up .6s var(--ease) both;animation-delay:var(--d)}
+.act:hover{border-color:rgba(212,180,131,.45);transform:translateY(-3px)}
+.act.picked{border-color:var(--ac);background:linear-gradient(160deg,rgba(212,180,131,.12),var(--sf) 60%)}
+.meta{display:flex;gap:8px;align-items:center;font-size:12.5px;color:var(--mut);flex-wrap:wrap}
+.tag{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--ink)}
+.tag i{width:8px;height:8px;border-radius:50%}
+.act h4{margin:0;font-size:17px;font-weight:600;line-height:1.3}
+.act p{margin:0;color:var(--mut);font-size:15px;line-height:1.55}
+.act .row{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+.act .row .pill{min-height:40px;padding:0 14px;font-size:13px}
+.add[aria-pressed=true]{background:var(--ac);color:var(--bg);border-color:var(--ac)}
+.nav2{display:flex;justify-content:space-between;gap:10px;margin-top:26px;flex-wrap:wrap}
+.note{font-size:13px;color:var(--dim);margin-top:18px}
+.empty{color:var(--mut);padding:22px;border:1px dashed var(--bd2);border-radius:20px;grid-column:1/-1}
+.ih h2{font-size:clamp(32px,3.6vw,48px);margin-top:14px}
+.ih p{color:var(--mut);margin:10px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-top:22px}
+.dc{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:3/4;border:1px solid var(--bd);padding:0;cursor:pointer;background:var(--sf);text-align:left;animation:up .6s var(--ease) both;animation-delay:var(--d)}
+.dc img,.dc svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.dc:hover img,.dc:hover svg{transform:scale(1.06)}
+.dc .c{position:absolute;left:0;right:0;bottom:0;padding:50px 16px 14px;background:linear-gradient(transparent,rgba(10,14,26,.94))}
+.dc b{font-family:Fraunces,serif;font-weight:300;font-size:24px;line-height:1.05;display:block;color:#fff}
+.dc small{color:#b8bccb;font-size:13px}
+.bdg{position:absolute;top:12px;left:12px;font-size:11.5px;font-weight:600;padding:5px 10px;border-radius:100px;background:var(--tl);color:var(--bg)}
+.stamp{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--ac);color:var(--ac);display:grid;place-items:center;font-size:15px;background:rgba(10,14,26,.6);transform:rotate(-12deg)}
+.fade{animation:up .5s var(--ease) both}
+@media(max-width:600px){.acts{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.dc b{font-size:20px}.cal span{font-size:10.5px}}
+</style>
+  <section class="panel" id="panel" aria-live="polite"></section>
+</main>
+
+<style>
+.foot{border-top:1px solid var(--bd);padding:40px max(4vw,16px) 120px;max-width:1400px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;color:var(--mut);font-size:14px}
+.foot img{height:30px}
+.foot .r{display:flex;gap:10px;flex-wrap:wrap}
+.bar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:30;display:flex;gap:6px;align-items:center;background:rgba(20,26,46,.92);backdrop-filter:blur(20px);border:1px solid var(--bd2);border-radius:100px;padding:6px;box-shadow:0 30px 60px -20px #000c;max-width:calc(100vw - 20px)}
+.pp{display:flex;align-items:center;gap:8px;padding:0 10px 0 4px;font-size:12.5px;line-height:1.25;color:var(--mut);white-space:nowrap;border-right:1px solid var(--bd2)}
+.pp svg{width:34px;height:34px;flex:none}
+.pp b{color:var(--ink);font-weight:600}
+.bar .t{padding:0 8px;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .t b{color:var(--ac)}
+.bump{animation:bump .5s var(--ease)}
+@keyframes bump{40%{transform:translateX(-50%) scale(1.06)}}
+.toast{position:fixed;left:50%;bottom:86px;transform:translate(-50%,20px);z-index:35;background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:100px;font-size:14px;font-weight:500;opacity:0;transition:all .35s var(--ease);pointer-events:none;max-width:calc(100vw - 32px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:520px){.pp span{display:none}.bar .t{font-size:13px}}
+</style>
+<footer class="foot">
+  <img src="../images/logo.png" alt="GemiCheck · Tu viaje listo">
+  <span>Info orientativa: temporadas, horarios y tiempos de viaje pueden cambiar.</span>
+  <div class="r"><a class="pill" href="https://www.instagram.com/gemicheck.turismo/" target="_blank" rel="noopener">@gemicheck.turismo</a><a class="pill" href="/">gemicheck.com.ar</a></div>
+</footer>
+<div class="bar" id="bar">
+  <div class="pp" title="Pasaporte viajero: destinos explorados"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="rgba(244,238,228,.15)" stroke-width="3"/><circle id="ring" cx="18" cy="18" r="15" fill="none" stroke="#d4b483" stroke-width="3" stroke-linecap="round" stroke-dasharray="94.2" stroke-dashoffset="94.2" transform="rotate(-90 18 18)" style="transition:stroke-dashoffset .6s"/><text id="ringN" x="18" y="22" text-anchor="middle" font-size="11" font-weight="700" fill="#f4eee4" font-family="Inter">0</text></svg><span>Pasaporte<br><b id="ppT">0 de 16</b></span></div>
+  <div class="t" id="barTxt">Tu viaje está vacío</div>
+  <button class="pill pri" type="button" data-open>Mi viaje</button>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<style>
+.drw{position:fixed;inset:0;z-index:40;display:none}
+.drw.on{display:block}
+.drw .bk{position:absolute;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(4px)}
+.drw .sh{position:absolute;right:0;top:0;bottom:0;width:min(460px,100%);background:var(--bg2);border-left:1px solid var(--bd2);padding:26px;overflow:auto;display:flex;flex-direction:column;gap:14px;animation:sl .35s var(--ease)}
+@keyframes sl{from{transform:translateX(40px);opacity:0}}
+.drw h2{font-size:38px}
+.drw .x{position:absolute;right:18px;top:18px;width:44px;height:44px;border-radius:50%;border:1px solid var(--bd2);background:var(--sf);cursor:pointer;font-size:20px}
+.tl{display:flex;flex-direction:column;gap:10px}
+.st{background:var(--sf);border:1px solid var(--bd);border-radius:18px;padding:12px 14px}
+.st h3{font-size:20px;font-weight:500;display:flex;gap:10px;align-items:center}
+.st h3 i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--ac);color:var(--bg);font:700 13px Inter,sans-serif;display:grid;place-items:center;flex:none}
+.st ul{list-style:none;margin:6px 0 0;padding:0}
+.st li{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14.5px;border-top:1px solid var(--bd)}
+.st li button{border:0;background:none;color:var(--mut);cursor:pointer;min-width:44px;min-height:40px;font-size:13px}
+.st li button:hover{color:var(--ac)}
+.km{font-size:14px;color:var(--mut)}.km b{color:var(--ac)}
+.fld{display:flex;flex-direction:column;gap:6px}
+.fld label{font-size:13px;color:var(--mut)}
+.fld input{height:50px;border-radius:14px;border:1px solid var(--bd2);background:var(--sf);padding:0 16px;font-size:16px}
+.fld input:focus{border-color:var(--ac);outline:none}
+.drw .pill{width:100%}
+</style>
+<div class="drw" id="drw" role="dialog" aria-modal="true" aria-labelledby="dT">
+  <div class="bk" data-close></div>
+  <div class="sh">
+    <button class="x" type="button" data-close aria-label="Cerrar">×</button>
+    <div class="eye">Tu ruta</div>
+    <h2 id="dT">Mi <em>viaje</em></h2>
+    <div class="km" id="km"></div>
+    <div class="tl" id="tl"></div>
+    <div class="fld"><label for="cuando">¿Cuándo y cuántos viajan?</label><input id="cuando" placeholder="Ej: 2 personas, mitad de marzo"></div>
+    <a class="pill pri" id="wa" target="_blank" rel="noopener" href="#">Cotizar por WhatsApp</a>
+    <button class="pill" id="cpR" type="button">Copiar link de mi ruta para compartir</button>
+    <button class="pill" id="cpM" type="button">Copiar mensaje</button>
+    <p class="note" style="margin:0">WhatsApp GemiCheck: +54 9 11 3061-5149 · Instagram @gemicheck.turismo</p>
+  </div>
+</div>
+
+<script>
+{
+const PROVS=[{"k":"ar-tf","n":"Tierra del Fuego","d":"M192.7,1074.4L202.7,1075.1L199.7,1077.8L199.5,1075.9L194.2,1078.3L193.3,1076.4L186.3,1080.4L184.8,1078L192.7,1074.4ZM112.6,1079.4L111.5,1079.4L109.1,1007L116.2,1016.7L116.3,1019.1L111.7,1022.7L111.3,1026.6L113.3,1028.4L120,1029.7L122.7,1038.1L126.5,1042.1L131.2,1045.6L131,1047.9L136.3,1052.6L146.6,1058.8L152.1,1065.8L164.3,1071.8L167,1072.3L174.4,1071.1L177.3,1071.6L173.9,1080.5L172.1,1079.5L167.2,1082.3L166.6,1080.3L161.6,1080.4L161.4,1082.4L155.4,1083.1L151.2,1085L146.2,1081.5L141.9,1080.3L122.1,1078.8L117.8,1077.2L117.4,1078.9L112.6,1079.4Z"},{"k":"ar-ba","n":"Buenos Aires","d":"M260.1,611.2L258.2,613.8L255,611.9L256.8,607.5L260.1,611.2ZM260.9,606.2L258.1,601.2L258.5,599.6L261.1,601.2L260.9,606.2ZM265,567.9L266.2,570.8L262.8,569.2L260.5,565.6L265,567.9ZM366.6,405.4L368,411.4L362.5,414.3L365.5,417.1L364.6,422.1L362.7,423.5L362.3,428.2L364.8,430.5L368.6,426.9L372.6,430.3L380.1,433.5L389,440.3L395.7,448.6L398.3,454.4L397.8,456.6L391.5,464.1L390.4,472.5L393,478.8L400.9,485.9L405.2,485.7L406.9,487.6L406.3,502.5L405.5,505L399.4,512.1L394.2,519.9L386.9,526.9L381,533.8L379.7,540.7L378,542.8L362.7,550.6L338.8,557.3L317.3,560.5L292.1,563.5L285,563.9L277.8,562.9L275.4,563.8L262.6,560.8L259.4,556.5L253.5,556.4L255,561.2L253.9,565.8L256.3,570.9L262,574.7L261.1,576.2L257.7,572.6L255.5,572.7L261,577.4L259.1,589.5L254.3,589L252.2,602L249,605L250.7,610.1L252.9,611.5L255,616.7L252,623.6L242.1,628.7L240.3,628.7L239,625.2L232.9,618.7L226.2,617.3L227.5,572.2L230.5,463.2L231.5,431.1L232.3,411.9L233.2,410.9L246.4,411.3L277.3,412.3L298.6,390.4L300.3,386.7L306.6,387.5L310.2,389.8L312.3,388.9L314,384.3L318,379.2L317.7,377.6L322.2,382.3L329.1,387L331.3,390L335.8,392.5L338.1,391.9L341.4,394.8L345,394.6L347.5,398.2L351,398.4L360.2,405.7L366.6,405.4Z"},{"k":"ar-sj","n":"San Juan","d":"M43.5,344.9L41.6,343.9L39.9,335.8L43.4,333.4L41.3,330.9L38.1,330.6L33.1,320.4L33.4,312.3L35.7,305.5L38.5,306.2L41.5,302.9L39.4,300.1L39.8,295.6L43.4,281.3L47.5,282.2L51,279.3L52.3,273.2L48.7,272.1L50,267.1L49.6,259.9L45.9,248.5L46.2,245.6L49.4,241.2L52.5,239.6L52.2,235.1L54.1,230.2L53.8,224.6L55.6,222L56.1,216.7L65.3,219.2L70.4,223.5L72.3,228.6L77.6,235.3L75.5,239.6L77.3,245.6L75.4,252.2L76.6,256.4L84.4,255.1L95.1,257.9L101.7,263.5L106.7,268.9L115.1,275.6L117.1,279.9L128,291L131,296.8L129.9,300.2L131.6,302.6L130.4,311.5L132,317L137.2,320.3L138.1,324.4L141,328.4L133.9,328.9L123.9,327.6L122.7,329.3L122.7,341.2L120.7,339.7L110.6,340.6L105.2,335.1L94.9,338L86.9,344.2L81,344.1L80.2,335.9L77.4,336.1L73.9,332.4L70.1,335.4L65.6,335.6L61.1,338.1L60.7,341.7L51.1,344.4L43.5,344.9Z"},{"k":"ar-mz","n":"Mendoza","d":"M44.1,469.6L45.3,466.9L44,461.1L45.6,459.3L43.6,454.3L43.8,449.3L39.7,439.7L43.8,438.2L44.4,431.2L46.3,426L47.3,419L51.6,412.6L52,408.7L57.5,407.4L56.6,399L55.1,398.1L55.1,388.5L57.7,379.2L54.3,374.7L51.5,376.8L48.9,373.2L48.4,368.4L51.3,363L47.3,359.6L46,349.8L43.5,344.9L51.1,344.4L60.7,341.7L61.1,338.1L65.6,335.6L70.1,335.4L73.9,332.4L77.4,336.1L80.2,335.9L81,344.1L86.9,344.2L94.9,338L105.2,335.1L110.6,340.6L120.7,339.7L122.7,341.2L126.6,353.9L128.5,357.4L127.6,362.4L130.1,379.9L133.5,385.2L136,392.4L141.1,399.7L139.1,405.1L139.4,410.2L141.4,417.7L145.9,425.4L147.7,434.8L147.3,447L144.6,461.1L145,462.8L101.8,463.4L100.7,467.6L101.7,472.5L102.9,514.2L98.3,513.7L95.6,510.6L89.6,508.5L82.7,507.8L80.7,503.4L76.2,501.8L70.5,502.8L66.7,502.1L61.7,497.7L62,492.9L58.4,490.3L54.4,485L51.5,483.7L48.6,477.1L46.6,477.5L46.2,472.2L44.1,469.6Z"},{"k":"ar-nq","n":"Neuquén","d":"M16.2,631.1L16.5,628.7L13.4,621.7L15.3,619.2L16.5,611.9L19.5,608.9L15.6,604.9L15.9,600.6L18.9,601L20,594.2L17.3,588.9L17.9,583.7L22,584.9L21.3,582.3L23.1,578.9L24.2,572.4L23.3,562.6L27.8,558.2L36.7,553.8L37,548.5L33.6,545.3L32.3,540.1L32.1,533.6L26.9,522.1L28,513.4L25.6,508.6L28.3,502.3L25.1,493.8L26.1,488.8L28,489L28.5,482L32.4,479.1L36.9,479.3L37.1,474.2L40.4,470.1L44.1,469.6L46.2,472.2L46.6,477.5L48.6,477.1L51.5,483.7L54.4,485L58.4,490.3L62,492.9L61.7,497.7L66.7,502.1L70.5,502.8L76.2,501.8L80.7,503.4L82.7,507.8L89.6,508.5L95.6,510.6L98.3,513.7L102.9,514.2L103.7,550.2L109.1,558L109.6,560.2L103.8,561.2L102.2,560.1L95.9,565L90.1,571.7L86.4,577.8L78.9,581.6L76.5,585.6L72.2,589.3L68.7,589.4L61.7,594.6L59.4,609.3L56.4,613.3L50.7,614.5L47.3,613.3L43.9,615.9L37.7,617.6L34,622.4L36.8,627.1L34.1,631.3L29,632.9L24,631.3L16.2,631.1Z"},{"k":"ar-lp","n":"La Pampa","d":"M102.9,514.2L101.7,472.5L100.7,467.6L101.8,463.4L145,462.8L185.5,462.8L185.8,430.3L216.1,430.7L231.5,431.1L230.5,463.2L227.5,572.2L225.2,571.9L219.4,567.9L212.4,561.5L200.3,556.1L191.4,554.6L183.9,554.3L177.5,555.4L171.8,553.4L169.2,554.7L162.3,552.2L155.8,551.4L151.3,551.9L147,550.9L144.7,546.2L133.9,541.5L131,535.4L121.3,536.8L117.4,531.7L113.7,530.3L113.6,525.4L117,521.2L116,517.6L113.3,515.4L102.9,514.2Z"},{"k":"ar-rn","n":"Río Negro","d":"M240.3,628.7L232.9,632.1L216.1,631.7L209.2,626.4L206.5,626.6L200.5,623.3L192.7,620.5L191.8,617.5L188.9,616.4L183.1,620.5L181.7,626.3L184.4,640.6L186,644L184.9,647.7L185.7,651.9L184.3,659L182.6,658.6L20.8,663.2L19.9,658.9L16.2,651.2L17.8,649.2L16.1,642.8L16.2,631.1L24,631.3L29,632.9L34.1,631.3L36.8,627.1L34,622.4L37.7,617.6L43.9,615.9L47.3,613.3L50.7,614.5L56.4,613.3L59.4,609.3L61.7,594.6L68.7,589.4L72.2,589.3L76.5,585.6L78.9,581.6L86.4,577.8L90.1,571.7L95.9,565L102.2,560.1L103.8,561.2L109.6,560.2L109.1,558L103.7,550.2L102.9,514.2L113.3,515.4L116,517.6L117,521.2L113.6,525.4L113.7,530.3L117.4,531.7L121.3,536.8L131,535.4L133.9,541.5L144.7,546.2L147,550.9L151.3,551.9L155.8,551.4L162.3,552.2L169.2,554.7L171.8,553.4L177.5,555.4L183.9,554.3L191.4,554.6L200.3,556.1L212.4,561.5L219.4,567.9L225.2,571.9L227.5,572.2L226.2,617.3L232.9,618.7L239,625.2L240.3,628.7Z"},{"k":"ar-sl","n":"San Luis","d":"M145,462.8L144.6,461.1L147.3,447L147.7,434.8L145.9,425.4L141.4,417.7L139.4,410.2L139.1,405.1L141.1,399.7L136,392.4L133.5,385.2L130.1,379.9L127.6,362.4L128.5,357.4L126.6,353.9L122.7,341.2L122.7,329.3L123.9,327.6L133.9,328.9L141,328.4L144.6,329.6L155.3,329.9L159.8,328.2L168,328.6L172.7,329.6L182,336.1L183.5,342.9L191.1,342.3L192.4,350.3L187.9,368.7L185.1,371.7L186.1,396.4L185.8,430.3L185.5,462.8L145,462.8Z"},{"k":"ar-cb","n":"Córdoba","d":"M231.5,431.1L216.1,430.7L185.8,430.3L186.1,396.4L185.1,371.7L187.9,368.7L192.4,350.3L191.1,342.3L183.5,342.9L182,336.1L172.7,329.6L168,328.6L167.8,302.9L174.8,280.4L178.3,271.8L185.7,269.3L191.3,263.4L190.9,254.6L193.1,252.9L210,248.8L216.7,250.4L216.9,252.2L223.7,256.4L233.5,256.8L236.3,260.7L266.8,261.6L268.1,262.6L272.1,274.2L270.7,284L278,293.2L269.5,321.5L266.6,324.6L267.3,332.8L266.2,338.7L270.1,342.6L271.6,347L274.2,349.6L276.3,356.8L278.8,361.7L277.7,367.3L273.3,370.8L246.4,411.3L233.2,410.9L232.3,411.9L231.5,431.1Z"},{"k":"ar-ct","n":"Catamarca","d":"M193.1,252.9L190.9,254.6L191.3,263.4L185.7,269.3L178.3,271.8L173.6,262.1L169,251L167.2,242.8L157.8,233.7L151.7,230.6L151.6,226L147.7,222.1L144.5,215.3L133.2,210.9L129.7,213.3L125,213.9L112.2,213.5L108.8,214.9L106.2,210.8L105.5,206.5L101.1,207.6L90.6,202.1L90.8,194.5L78.8,196.3L70.5,195.8L73.8,185.2L76.1,183.4L79.7,174.1L86,175.6L87.9,172.7L93.4,171.6L93.6,165.9L86,155.6L85.7,147.6L90.2,143.4L87.6,129.7L85.8,126.7L84.3,119.4L87.3,110.3L107.8,114L143.5,113.2L145,113.5L147.5,120L146.2,125L139.6,126.4L137.5,128.1L138.3,133.6L143.1,140.1L145.7,145.4L149,149.2L150.8,148.9L154.7,142.5L159.7,145.2L156.8,153.1L165.6,160.5L165,166.8L155.7,179.9L161.8,182.3L163.4,190.8L166.5,195.7L170,196.3L171,200.3L174.1,203.9L175.7,201L180.6,197.7L185.4,199.2L187.9,211.1L187.8,217.8L184.9,223.2L187.1,224.8L188.9,244.3L193.1,252.9Z"},{"k":"ar-lr","n":"La Rioja","d":"M168,328.6L159.8,328.2L155.3,329.9L144.6,329.6L141,328.4L138.1,324.4L137.2,320.3L132,317L130.4,311.5L131.6,302.6L129.9,300.2L131,296.8L128,291L117.1,279.9L115.1,275.6L106.7,268.9L101.7,263.5L95.1,257.9L84.4,255.1L76.6,256.4L75.4,252.2L77.3,245.6L75.5,239.6L77.6,235.3L72.3,228.6L70.4,223.5L65.3,219.2L56.1,216.7L62.6,210.4L65.8,203.3L69.5,200.8L70.5,195.8L78.8,196.3L90.8,194.5L90.6,202.1L101.1,207.6L105.5,206.5L106.2,210.8L108.8,214.9L112.2,213.5L125,213.9L129.7,213.3L133.2,210.9L144.5,215.3L147.7,222.1L151.6,226L151.7,230.6L157.8,233.7L167.2,242.8L169,251L173.6,262.1L178.3,271.8L174.8,280.4L167.8,302.9L168,328.6Z"},{"k":"ar-sa","n":"Salta","d":"M159.7,145.2L154.7,142.5L150.8,148.9L149,149.2L145.7,145.4L143.1,140.1L138.3,133.6L137.5,128.1L139.6,126.4L146.2,125L147.5,120L145,113.5L143.5,113.2L107.8,114L87.3,110.3L90.8,109.5L87.7,101.8L84.8,97.6L86.8,92.4L94.4,84.9L120.6,73L123.8,63.3L128.6,66.3L135.7,73.9L141.2,78.4L146.3,79.6L150.8,73.2L151.2,62.9L149.2,57.4L150.7,51.3L156.2,53L161.7,57L160.6,64.6L161.3,69.9L168.5,74.3L168.5,76.9L173.6,85L182.9,88.2L185.9,86.7L190.1,90.3L194,91.3L196.6,86.9L202.2,92L205.9,87.7L211.5,85.6L216.3,78.2L215.7,56.3L210.9,56L208.2,59.7L201.6,54.3L195,55.3L192.5,49.1L190.1,47.6L190.3,39.5L185.6,38.7L183.4,34.3L183.4,27.3L181.1,25.9L184.3,17.4L185.9,10L191,10L204.1,13.9L204.5,18.1L208.8,24.6L208,27.9L210.6,30.8L211.3,35.1L214.2,24.7L217,21.4L223.6,7.4L229.9,8.9L233,7.2L258.3,7.9L258.7,11.5L263.8,16.2L263.3,17.5L272,23.5L271.2,58.8L270.7,77.2L270.6,86.4L238.1,126.6L222.6,126.1L214.1,124.4L207.6,138.1L205.8,144.4L197.5,144L191.7,145.8L182.8,142.3L181.5,139.5L177.7,140.9L171.2,139.4L169.8,146.6L159.7,145.2Z"},{"k":"ar-se","n":"Santiago del Estero","d":"M193.1,252.9L188.9,244.3L187.1,224.8L184.9,223.2L187.8,217.8L187.9,211.1L185.4,199.2L188.3,198.5L190.3,195L188.3,189.9L191.2,186.4L188.5,185L193.9,179.7L198.4,169.3L199.9,163.8L202.6,159.6L205,159.4L204.6,151.7L205.8,144.4L207.6,138.1L214.1,124.4L222.6,126.1L238.1,126.6L286.7,127.9L287.5,130.7L287.3,147.5L285.4,204.3L279.9,234L272.1,274.2L268.1,262.6L266.8,261.6L236.3,260.7L233.5,256.8L223.7,256.4L216.9,252.2L216.7,250.4L210,248.8L193.1,252.9Z"},{"k":"ar-tm","n":"Tucumán","d":"M185.4,199.2L180.6,197.7L175.7,201L174.1,203.9L171,200.3L170,196.3L166.5,195.7L163.4,190.8L161.8,182.3L155.7,179.9L165,166.8L165.6,160.5L156.8,153.1L159.7,145.2L169.8,146.6L171.2,139.4L177.7,140.9L181.5,139.5L182.8,142.3L191.7,145.8L197.5,144L205.8,144.4L204.6,151.7L205,159.4L202.6,159.6L199.9,163.8L198.4,169.3L193.9,179.7L188.5,185L191.2,186.4L188.3,189.9L190.3,195L188.3,198.5L185.4,199.2Z"},{"k":"ar-cc","n":"Chaco","d":"M238.1,126.6L270.6,86.4L270.7,77.2L279.3,80.3L283.6,84L287.4,84.9L290.7,89.4L293.4,89.9L296.8,94.2L302.4,95.3L305.8,98L307.1,103L320.3,113L324.4,114.5L328.3,119.7L333.3,129.8L337.5,131.2L342.4,135.4L347.7,141.9L347.6,145.3L355.1,148.1L355.7,151.4L358.6,153.4L362.7,152L368.2,155.8L370.7,159.2L378.8,165.7L385,172.6L381.8,173.8L380,178L375.6,180.9L376.8,186.2L368.2,191L369.7,200.8L367.9,208.1L313.3,205.4L285.4,204.3L287.3,147.5L287.5,130.7L286.7,127.9L238.1,126.6Z"},{"k":"ar-fm","n":"Formosa","d":"M270.7,77.2L271.2,58.8L272,23.5L275.2,26.3L277,31.6L283.2,42.1L286.5,44.2L289.4,48.8L293.5,50.7L296.8,54.9L302.6,57.3L308.1,61.6L311,68.1L316,70.5L323.2,71.9L323.7,73.1L331.1,75.8L339.9,75.9L356.6,88.1L360,92.5L369.9,98.1L375.4,102.8L385.3,105.8L389.8,110.7L392.6,109.1L399.5,113.9L402.3,114.2L406.1,117.8L411.4,127.3L409.1,132.3L405.1,133.9L403.4,139L400,143.3L400.9,144.8L394.3,148.2L391.6,152.7L388.3,168.6L385,172.6L378.8,165.7L370.7,159.2L368.2,155.8L362.7,152L358.6,153.4L355.7,151.4L355.1,148.1L347.6,145.3L347.7,141.9L342.4,135.4L337.5,131.2L333.3,129.8L328.3,119.7L324.4,114.5L320.3,113L307.1,103L305.8,98L302.4,95.3L296.8,94.2L293.4,89.9L290.7,89.4L287.4,84.9L283.6,84L279.3,80.3L270.7,77.2Z"},{"k":"ar-cn","n":"Corrientes","d":"M367.9,208.1L369.7,200.8L368.2,191L376.8,186.2L379.6,185.1L393.9,185.4L403.2,188.4L407.8,191.2L413.7,191.7L418,194.5L426.3,192.9L429.9,196L436.7,194.9L441.6,199.4L444.6,193.3L449.4,190.7L454,192.1L452.2,196L455.7,205L456.2,211.3L458.7,216.8L461.8,219.7L457.2,222.2L460.1,225.6L458.6,228.1L454.8,225.8L452.9,229.4L449.5,230.3L448.9,233.2L443.8,238L440.8,238.9L440.1,242.2L436.3,247.5L430.2,250.7L428.1,255.5L415,269L409.2,270.6L407.8,276L402.2,280.9L398.2,282.2L397.6,286.7L391.7,291.4L390.4,294.7L392.2,300L387.5,294.9L385.6,288.8L380.6,282.2L370.3,278.9L363.1,280.9L359.5,280L352.5,284.1L348.4,282.6L340.6,283.2L343,272.7L341.3,268.2L343.9,259.7L344.4,253.1L346.9,246.5L351.4,244.7L356.3,241L356.6,237.7L359.8,229.4L361.3,220.9L361.3,212.9L365.2,211.6L367.9,208.1Z"},{"k":"ar-er","n":"Entre Ríos","d":"M340.6,283.2L348.4,282.6L352.5,284.1L359.5,280L363.1,280.9L370.3,278.9L380.6,282.2L385.6,288.8L387.5,294.9L392.2,300L391.8,305.3L388.8,306.4L390.1,310.1L388.3,316L382.9,323.3L385.2,326.1L382.6,334.3L379.4,335.2L379.5,342.4L378.2,345.2L380.2,350.6L376.5,356.2L377.1,374.7L374.4,376L370.6,375L369.2,382.3L365.9,387L364.6,394.6L366.4,399.9L366.6,405.4L360.2,405.7L351,398.4L347.5,398.2L345,394.6L341.4,394.8L338.1,391.9L335.8,392.5L331.3,390L329.1,387L322.2,382.3L317.7,377.6L312.4,372.9L307.9,363.6L305.9,353.6L308,341.7L309.4,337.6L308,334.2L310.5,326.8L317.1,325.7L326.6,315.7L339.9,296.2L341.6,286.9L340.6,283.2Z"},{"k":"ar-ch","n":"Chubut","d":"M32.7,793.6L32.1,789.9L28.7,785.4L29.1,779.9L34.4,777.8L34.6,774.1L38.9,770.3L31.8,760.2L27.7,759L24.7,759.7L20.4,758.5L20.6,753.7L25.2,754.5L33.4,752.4L37.3,754L39.4,752.1L39.2,749.2L41.7,744.9L39.4,741.6L34,741.1L25,741.8L25,735.9L23.5,732.2L25.6,730.6L27.7,726L23.9,719.7L26.1,717.7L25.5,715.2L21.8,713.7L20.1,711.1L20.6,706.6L24.2,705.5L24.1,702.1L17.6,700.2L14,696.5L14.5,692L13,683.2L15.3,679.7L12.8,672.4L14.6,668.4L16.9,669L21.8,665.9L20.8,663.2L182.6,658.6L184.3,659L189.1,665L197.9,666.9L195.1,672.5L198.9,673.4L206.6,673.1L208.5,671.2L208.1,667.8L202.6,667.3L214.6,661.5L217,663.6L219.7,670.5L219.7,678.7L218.6,683.8L215.7,686.1L206.7,687.8L203.4,684.2L204.8,680L199,675.4L194.8,675.6L186.7,680L185.4,684.2L193.8,689L198.9,690.7L201.7,689.9L198.5,693.7L190.8,696.2L184.4,701L184.4,703.6L177.1,713.2L177.4,718.4L179.8,728.4L177.6,731.7L179.7,735.8L176.9,738.9L175.4,743.2L172,744L168.6,747.1L167.9,752.2L171.2,753.1L170.2,758.5L167.1,757.2L162.1,757.8L156.7,756.2L147.7,761L149.2,763.5L141.3,764.2L136.8,768L130.8,776.7L129.9,782.6L128.1,783.7L125.3,789.5L107.4,789.9L32.7,793.6Z"},{"k":"ar-sf","n":"Santa Fe","d":"M246.4,411.3L273.3,370.8L277.7,367.3L278.8,361.7L276.3,356.8L274.2,349.6L271.6,347L270.1,342.6L266.2,338.7L267.3,332.8L266.6,324.6L269.5,321.5L278,293.2L270.7,284L272.1,274.2L279.9,234L285.4,204.3L313.3,205.4L367.9,208.1L365.2,211.6L361.3,212.9L361.3,220.9L359.8,229.4L356.6,237.7L356.3,241L351.4,244.7L346.9,246.5L344.4,253.1L343.9,259.7L341.3,268.2L343,272.7L340.6,283.2L341.6,286.9L339.9,296.2L326.6,315.7L317.1,325.7L310.5,326.8L308,334.2L309.4,337.6L308,341.7L305.9,353.6L307.9,363.6L312.4,372.9L317.7,377.6L318,379.2L314,384.3L312.3,388.9L310.2,389.8L306.6,387.5L300.3,386.7L298.6,390.4L277.3,412.3L246.4,411.3Z"},{"k":"ar-mn","n":"Misiones","d":"M454,192.1L459.9,196.3L465,192.9L465.2,187.6L469.4,185.7L470.6,182.4L475.2,180.8L479.4,181.8L480,178.8L484.7,176.7L487.2,172.7L490.5,172.5L490.9,168.7L493.6,166L496.4,158.1L496.3,150.9L499,145.6L497.7,141.4L499.3,137.7L503.3,140.3L505.2,138.8L514.3,136.6L513.6,138.3L519.8,141.4L521.4,147.5L521.2,153L525.2,161.6L523,166.6L521.3,177L521.8,183L517,192.2L513.4,191.6L509.2,195.5L506.8,193.9L503,199.7L501.3,198.4L495.6,200.9L484.5,204.4L483.7,208.1L478.7,209L480.1,211.2L471.4,212.9L467.3,218L461.8,219.7L458.7,216.8L456.2,211.3L455.7,205L452.2,196L454,192.1Z"},{"k":"ar-df","n":"Ciudad de Buenos Aires","d":"M364.6,422.1L367,424L368.6,426.9L364.8,430.5L362.3,428.2L362.7,423.5L364.6,422.1Z"},{"k":"ar-sc","n":"Santa Cruz","d":"M125.3,789.5L124.5,794.8L127,803.7L129.3,807.9L135.9,812.4L143.7,822.1L156.8,824.7L161.8,823.9L167,828.4L167.2,838.4L164.7,846L164.5,850.5L162,856L163.4,857L158.4,858.9L154.8,862.7L153.9,866L147.2,868.6L142.5,873.8L137.2,876.6L135.5,881.4L131,884.3L127.9,888L126.8,893.3L122.6,900.4L124.5,900.3L126.3,895.6L124.7,913.1L122.7,918.8L117.7,923.3L112.4,924.5L108.1,918.7L105.1,912.9L106.5,919.8L112,925.4L110.2,927.2L101.1,931.8L97.3,939.4L96,945.4L96.5,950.7L91.5,955.7L95.9,953.2L98.6,964.3L100.8,970.1L100.6,972.4L97.8,973.6L94.4,972.3L87.7,974.7L94,973.4L101.6,974.8L107.1,986.3L113.9,996L104.7,994.2L96.7,991.1L91.2,991.2L81.6,987.6L41.9,989.7L40.8,985.8L38.2,983.1L33.8,980.9L32,977.2L29.9,976.4L31.7,973.7L32.9,965.5L29.7,961.2L31.6,959L31.7,952.6L30,950.3L30.4,946.6L26,945.4L23.9,947.7L20.4,946.5L14.3,952.1L12.5,951.5L10.2,945.4L8,936.1L3.2,932.4L3.9,928.4L1.6,925.7L3.3,919.8L0,912.6L2,905L8.7,904.3L7.7,902.2L10.6,893.8L16.1,890.7L19,886.5L18.4,875.4L24.2,871L22.4,862.5L17.6,857.7L21.1,847.2L21,841.4L24.5,840.5L27.3,835.8L30.7,832.2L27.3,828.3L28.2,820.2L33.5,816.3L33.1,810.7L30.7,801.8L27.1,799.1L30.2,797.5L32.7,793.6L107.4,789.9L125.3,789.5Z"},{"k":"ar-jy","n":"Jujuy","d":"M123.8,63.3L130.8,39.4L125.3,33.7L130,28.2L130.1,23.9L137.6,20.7L139,14.1L149.9,10.9L152.3,8.4L154,0L158.4,1.3L159.9,4.1L163.4,4.9L169.1,10.5L174.1,9.6L185.9,10L184.3,17.4L181.1,25.9L183.4,27.3L183.4,34.3L185.6,38.7L190.3,39.5L190.1,47.6L192.5,49.1L195,55.3L201.6,54.3L208.2,59.7L210.9,56L215.7,56.3L216.3,78.2L211.5,85.6L205.9,87.7L202.2,92L196.6,86.9L194,91.3L190.1,90.3L185.9,86.7L182.9,88.2L173.6,85L168.5,76.9L168.5,74.3L161.3,69.9L160.6,64.6L161.7,57L156.2,53L150.7,51.3L149.2,57.4L151.2,62.9L150.8,73.2L146.3,79.6L141.2,78.4L135.7,73.9L128.6,66.3L123.8,63.3Z"},{"k":"mal","n":"Islas Malvinas","d":"M257.6,965.4L280.3,965.4L289.8,974.4L282.4,990.2L263.8,995.3L256.6,981.7ZM296.2,971.6L317,970.4L330.2,981.7L319,990.4L303.6,1002L292.4,991L299.4,981.8Z","lab":[295.6,955.1]}];const PINS={"mendoza":[83.2,362.4],"bariloche":[30.3,634.1],"iguazu":[500.1,138.7],"salta":[178.8,97.6],"jujuy":[180.9,45.8],"calafate":[30.2,936.4],"chalten":[14.2,904.6],"ushuaia":[117.9,1077.5],"madryn":[184.4,683.8],"cordoba":[212.2,313.9],"vla":[21.1,622.5],"smandes":[27.3,602.5],"sanjuan":[109.2,272.8],"caba":[366.9,424.9],"mdq":[379.6,537.9],"ibera":[415.9,228.4]};const DESTS=[{"id":"mendoza","m":[3,4,5,9,10,11],"img":"mendoza","n":"Mendoza","p":"ar-mz","lat":-32.89,"lon":-68.84,"sc":"vinedo","reg":"Cuyo","tag":"Malbec, Andes y el Aconcagua de fondo.","dias":"4 a 6 días","epoca":"Todo el año · vendimia en marzo","vuelo":"1 h 50 min","a":[{"n":"Bodegas en Luján de Cuyo y Maipú","t":"gastronomia","d":"Día completo","s":"Recorridos y degustaciones en bodegas clásicas y boutique. En Maipú se pueden hacer en bici entre viñedos."},{"n":"Valle de Uco","t":"gastronomia","d":"Día completo","s":"Bodegas de diseño al pie de la cordillera y almuerzos de pasos con maridaje. El paisaje más fotogénico del vino argentino."},{"n":"Alta Montaña y Aconcagua","t":"naturaleza","d":"Día completo","s":"Por la Ruta 7: Potrerillos, Uspallata, Puente del Inca y el mirador del Parque Provincial Aconcagua, el pico más alto de América."},{"n":"Rafting en el río Mendoza","t":"aventura","d":"Medio día","s":"Bajadas en Potrerillos con distintos niveles de dificultad. Clásico de verano."},{"n":"Termas de Cacheuta","t":"relax","d":"Medio día","s":"Piletas termales en plena montaña para cerrar un día de excursión."},{"n":"Fiesta de la Vendimia","t":"cultura","d":"Marzo","s":"La gran fiesta mendocina: carrusel por el centro y acto central en el Teatro Griego Frank Romero Day."}]},{"id":"bariloche","m":[1,2,7,8,12],"img":"bariloche","n":"Bariloche","p":"ar-rn","lat":-41.13,"lon":-71.31,"sc":"lago","reg":"Patagonia","tag":"Lagos, bosques, nieve y chocolate.","dias":"5 a 7 días","epoca":"Invierno para esquí · verano para lagos","vuelo":"2 h 20 min","a":[{"n":"Cerro Catedral","t":"aventura","d":"Día completo","s":"El centro de esquí más grande de Sudamérica en invierno; en verano, trekking y aerosilla con vistas al Nahuel Huapi."},{"n":"Circuito Chico","t":"naturaleza","d":"Medio día","s":"Recorrido por la península de Llao Llao, Bahía López y Punto Panorámico. En auto o en bici."},{"n":"Cerro Campanario","t":"naturaleza","d":"2 horas","s":"Aerosilla corta hasta una de las vistas panorámicas más lindas de la Patagonia."},{"n":"Isla Victoria y Bosque de Arrayanes","t":"naturaleza","d":"Día completo","s":"Navegación por el Nahuel Huapi hasta el bosque de arrayanes de troncos color canela."},{"n":"Cerro Tronador","t":"aventura","d":"Día completo","s":"Excursión hasta Pampa Linda y el Ventisquero Negro, al pie del glaciar."},{"n":"Chocolate y cerveza artesanal","t":"gastronomia","d":"Tarde","s":"Paseo por la calle Mitre y cervecerías de la zona de Circuito Chico."}]},{"id":"iguazu","m":[4,5,6,7,8,9],"img":"iguazu","n":"Cataratas del Iguazú","p":"ar-mn","lat":-25.6,"lon":-54.57,"sc":"cataratas","reg":"Litoral","tag":"Una de las Siete Maravillas Naturales del mundo.","dias":"3 a 4 días","epoca":"Todo el año · menos calor de abril a septiembre","vuelo":"1 h 50 min","a":[{"n":"Garganta del Diablo","t":"naturaleza","d":"Medio día","s":"Tren ecológico y pasarela hasta el salto más impactante del parque. Se siente el rugido antes de verlo."},{"n":"Circuitos Superior e Inferior","t":"naturaleza","d":"Medio día","s":"Pasarelas que pasan por arriba y por abajo de los saltos, con coatíes y tucanes en el camino."},{"n":"Gran Aventura en lancha","t":"aventura","d":"2 horas","s":"Lancha que se mete bajo los saltos. Terminás empapado y feliz."},{"n":"Lado brasileño","t":"naturaleza","d":"Medio día","s":"La vista panorámica de las cataratas desde Foz do Iguaçu. Hay que llevar documento."},{"n":"Paseo de luna llena","t":"naturaleza","d":"Noche","s":"Visita nocturna a la Garganta del Diablo en noches de luna llena, con cupos limitados."},{"n":"Hito Tres Fronteras","t":"cultura","d":"1 hora","s":"Mirador donde se unen Argentina, Brasil y Paraguay, ideal al atardecer."}]},{"id":"salta","m":[4,5,6,7,8,9,10],"img":"salta","n":"Salta y Cafayate","p":"ar-sa","lat":-24.79,"lon":-65.41,"sc":"cerros","reg":"Norte","tag":"La linda: peñas, empanadas y quebradas rojas.","dias":"4 a 6 días","epoca":"Abril a noviembre","vuelo":"2 h 10 min","a":[{"n":"Centro histórico y Cerro San Bernardo","t":"cultura","d":"Medio día","s":"Plaza 9 de Julio, Catedral, Iglesia de San Francisco y teleférico al San Bernardo."},{"n":"Quebrada de las Conchas","t":"naturaleza","d":"Día completo","s":"Camino a Cafayate entre formaciones rojas como la Garganta del Diablo y el Anfiteatro."},{"n":"Bodegas de Cafayate","t":"gastronomia","d":"Día completo","s":"Torrontés de altura y helado de vino en uno de los pueblos más lindos del Norte."},{"n":"Cachi por la Cuesta del Obispo","t":"naturaleza","d":"Día completo","s":"Ruta de cornisa, cardones del Parque Nacional Los Cardones y el pueblo blanco de Cachi."},{"n":"Tren a las Nubes","t":"aventura","d":"Día completo","s":"Uno de los trenes más altos del mundo, hasta el Viaducto La Polvorilla a más de 4.000 m."},{"n":"Peña folclórica","t":"cultura","d":"Noche","s":"Empanadas, locro y música en vivo en las peñas de la calle Balcarce."}]},{"id":"jujuy","m":[2,4,5,6,7,8,9,10],"img":"jujuy","n":"Quebrada de Humahuaca","p":"ar-jy","lat":-23.2,"lon":-65.35,"sc":"cerros","reg":"Norte","tag":"Cerros de colores, Patrimonio de la Humanidad.","dias":"3 a 5 días","epoca":"Abril a noviembre · Carnaval en febrero","vuelo":"2 h 15 min a Jujuy","a":[{"n":"Cerro de los Siete Colores","t":"naturaleza","d":"2 horas","s":"El paseo de los Colorados en Purmamarca, mejor a la mañana temprano."},{"n":"Salinas Grandes","t":"naturaleza","d":"Medio día","s":"Desierto blanco a 3.400 m por la Cuesta de Lipán. Fotos con perspectiva infaltables."},{"n":"Serranía de Hornocal","t":"naturaleza","d":"Medio día","s":"El cerro de los 14 colores, a 4.350 m cerca de Humahuaca. Ir al atardecer."},{"n":"Tilcara y Pucará","t":"cultura","d":"Medio día","s":"Fortaleza precolombina restaurada y un pueblo con mucha vida artesanal."},{"n":"Carnaval de la Quebrada","t":"cultura","d":"Febrero","s":"Desentierro del Diablo, comparsas y coplas. Una de las fiestas más intensas del país."},{"n":"Cocina andina","t":"gastronomia","d":"Almuerzo","s":"Llama, quinoa, papas andinas y tamales en comedores de pueblo."}]},{"id":"calafate","m":[1,2,3,10,11,12],"img":"calafate","n":"El Calafate","p":"ar-sc","lat":-50.34,"lon":-72.27,"sc":"glaciar","reg":"Patagonia","tag":"El Perito Moreno, cara a cara.","dias":"3 a 4 días","epoca":"Octubre a abril","vuelo":"3 h 15 min","a":[{"n":"Glaciar Perito Moreno","t":"naturaleza","d":"Día completo","s":"Pasarelas frente al frente del glaciar para ver y escuchar los desprendimientos."},{"n":"Minitrekking sobre el hielo","t":"aventura","d":"Día completo","s":"Caminata con grampones sobre el glaciar, con whisky con hielo milenario al final."},{"n":"Navegación Ríos de Hielo","t":"naturaleza","d":"Día completo","s":"Barco por el Lago Argentino hasta los glaciares Upsala y Spegazzini."},{"n":"Estancia patagónica","t":"gastronomia","d":"Medio día","s":"Cordero al asador, esquila y trabajo de perros ovejeros."},{"n":"Excursión a El Chaltén","t":"aventura","d":"Día completo","s":"La capital nacional del trekking, con el Fitz Roy de fondo. Ideal sumar noches ahí."},{"n":"Glaciarium","t":"cultura","d":"2 horas","s":"Centro de interpretación sobre los glaciares, con un bar de hielo."}]},{"id":"chalten","m":[1,2,3,4,10,11,12],"img":"chalten","n":"El Chaltén","p":"ar-sc","lat":-49.33,"lon":-72.89,"sc":"glaciar","reg":"Patagonia","tag":"La capital nacional del trekking, con el Fitz Roy de fondo.","dias":"3 a 4 días","epoca":"Octubre a abril","vuelo":"3 h 15 min a El Calafate + 3 h en bus","a":[{"n":"Laguna de los Tres","t":"aventura","d":"Día completo","s":"El trekking emblema: termina frente al Fitz Roy. La última hora es empinada, pero la vista paga todo."},{"n":"Laguna Torre","t":"aventura","d":"Día completo","s":"Caminata más tranquila hasta la laguna con témpanos y el Cerro Torre."},{"n":"Miradores de los Cóndores y las Águilas","t":"naturaleza","d":"2 horas","s":"Paseo corto con vista al pueblo y al Fitz Roy, ideal para el atardecer."},{"n":"Chorrillo del Salto","t":"naturaleza","d":"2 horas","s":"Cascada a pocos kilómetros del pueblo, apta para toda la familia."},{"n":"Lago del Desierto","t":"naturaleza","d":"Día completo","s":"Navegación y caminata hasta el Glaciar Vespignani, cerca del límite con Chile."},{"n":"Cerveza y cordero","t":"gastronomia","d":"Cena","s":"Cervecerías artesanales y cocina patagónica después del trekking."}]},{"id":"ushuaia","m":[1,2,3,7,8,12],"img":"ushuaia","n":"Ushuaia","p":"ar-tf","lat":-54.8,"lon":-68.3,"sc":"andes","reg":"Patagonia","tag":"La ciudad del fin del mundo.","dias":"3 a 5 días","epoca":"Verano para navegar · invierno para nieve","vuelo":"3 h 30 min","a":[{"n":"Navegación por el Canal Beagle","t":"naturaleza","d":"Medio día","s":"Faro Les Eclaireurs, isla de lobos marinos y de aves. Algunas salidas llegan a la pingüinera."},{"n":"Parque Nacional Tierra del Fuego","t":"naturaleza","d":"Medio día","s":"Bahía Lapataia, el final de la Ruta 3, y senderos entre bosque y mar."},{"n":"Tren del Fin del Mundo","t":"cultura","d":"2 horas","s":"Recorrido en tren a vapor por el antiguo camino de los presos."},{"n":"Laguna Esmeralda","t":"aventura","d":"Medio día","s":"Trekking accesible entre turbales hasta una laguna color verde intenso."},{"n":"Cerro Castor","t":"aventura","d":"Día completo","s":"Esquí y snowboard con temporada larga, de junio a octubre."},{"n":"Centolla fueguina","t":"gastronomia","d":"Cena","s":"El plato emblema de la ciudad, en los restaurantes del puerto."}]},{"id":"madryn","m":[7,8,9,10,11],"img":"puerto-madryn","n":"Puerto Madryn y Península Valdés","p":"ar-ch","lat":-42.77,"lon":-65.04,"sc":"mar","reg":"Patagonia","tag":"Ballenas francas a metros de la costa.","dias":"3 a 4 días","epoca":"Junio a diciembre para ballenas","vuelo":"2 h a Trelew","a":[{"n":"Avistaje de ballenas en Puerto Pirámides","t":"naturaleza","d":"2 horas","s":"Salidas embarcadas para ver ballenas francas australes, de junio a diciembre."},{"n":"Península Valdés","t":"naturaleza","d":"Día completo","s":"Lobos y elefantes marinos, guanacos y orcas en Punta Norte en temporada."},{"n":"Pingüinera de Punta Tombo","t":"naturaleza","d":"Día completo","s":"Una de las colonias continentales de pingüino de Magallanes más grandes, de septiembre a abril."},{"n":"Snorkel con lobos marinos","t":"aventura","d":"Medio día","s":"Nado con lobos marinos curiosos en Punta Loma."},{"n":"Gaiman y el té galés","t":"cultura","d":"Tarde","s":"Pueblo fundado por colonos galeses, famoso por sus casas de té."},{"n":"Museo Egidio Feruglio en Trelew","t":"cultura","d":"2 horas","s":"Dinosaurios patagónicos, incluido el gran titanosaurio."}]},{"id":"cordoba","m":[1,2,3,4,9,10,11],"img":"cordoba","n":"Sierras de Córdoba","p":"ar-cb","lat":-31.42,"lon":-64.18,"sc":"sierras","reg":"Centro","tag":"Ríos, sierras y pueblos con historia.","dias":"4 a 7 días","epoca":"Todo el año · ríos en verano","vuelo":"1 h 15 min","a":[{"n":"Villa Carlos Paz","t":"relax","d":"2 a 3 días","s":"Lago San Roque, teatro de temporada y la aerosilla al Cerro de la Cruz."},{"n":"Villa General Belgrano","t":"gastronomia","d":"Día completo","s":"Pueblo de estilo alpino, famoso por la Oktoberfest y la pastelería centroeuropea."},{"n":"Cerro Champaquí","t":"aventura","d":"2 días","s":"El techo de Córdoba, con trekking y cabalgatas de dos días."},{"n":"Estancias Jesuíticas","t":"cultura","d":"Día completo","s":"Patrimonio de la Humanidad: Jesús María, Alta Gracia, Santa Catalina y más."},{"n":"Parque Nacional Quebrada del Condorito","t":"naturaleza","d":"Día completo","s":"Caminata hasta el balcón de cóndores en la Pampa de Achala."},{"n":"Capilla del Monte y el Uritorco","t":"aventura","d":"Día completo","s":"Ascenso al cerro más místico del país."}]},{"id":"vla","m":[1,2,3,7,8,12],"img":"angostura","n":"Villa La Angostura","p":"ar-nq","lat":-40.76,"lon":-71.65,"sc":"lago","reg":"Patagonia","tag":"El jardín de la Patagonia, tranquilo y verde.","dias":"3 a 5 días","epoca":"Todo el año","vuelo":"2 h 20 min a Bariloche + 1 h 30 min","a":[{"n":"Bosque de Arrayanes","t":"naturaleza","d":"Medio día","s":"Trekking o navegación desde Bahía Brava hasta el bosque."},{"n":"Cerro Bayo","t":"aventura","d":"Día completo","s":"Centro de esquí boutique con vistas al Nahuel Huapi; en verano, bike park."},{"n":"Ruta de los Siete Lagos","t":"naturaleza","d":"Día completo","s":"La ruta escénica hasta San Martín de los Andes, con paradas en cada lago."},{"n":"Mirador Belvedere y cascada Inayacal","t":"naturaleza","d":"Medio día","s":"Caminata corta con vista al Lago Correntoso."},{"n":"Kayak en el Nahuel Huapi","t":"aventura","d":"Medio día","s":"Salidas guiadas desde La Mansa."},{"n":"Ahumados y cocina de autor","t":"gastronomia","d":"Cena","s":"Ciervo, trucha y ahumados regionales en el centro."}]},{"id":"smandes","m":[1,2,3,7,8,12],"img":"san-martin","n":"San Martín de los Andes","p":"ar-nq","lat":-40.16,"lon":-71.35,"sc":"lago","reg":"Patagonia","tag":"Lago Lácar, Chapelco y Siete Lagos.","dias":"3 a 5 días","epoca":"Todo el año","vuelo":"2 h a Chapelco","a":[{"n":"Cerro Chapelco","t":"aventura","d":"Día completo","s":"Esquí con vistas al Lanín; en verano, trekking y tirolesa."},{"n":"Playa Quila Quina","t":"relax","d":"Día completo","s":"Lancha por el Lago Lácar hasta una playa de arena dentro del Parque Nacional Lanín."},{"n":"Mirador Arrayán","t":"naturaleza","d":"2 horas","s":"La vista clásica del pueblo y el lago."},{"n":"Volcán Lanín","t":"naturaleza","d":"Día completo","s":"Excursión a la base del volcán y al Lago Tromen."},{"n":"Ruta de los Siete Lagos","t":"naturaleza","d":"Día completo","s":"Hasta Villa La Angostura, entre lagos y bosques."},{"n":"Cervecerías locales","t":"gastronomia","d":"Tarde","s":"Cerveza artesanal y ahumados patagónicos."}]},{"id":"sanjuan","m":[4,5,6,7,8,9,10],"img":"san-juan","n":"Ischigualasto y Talampaya","p":"ar-sj","lat":-30.16,"lon":-67.84,"sc":"desierto","reg":"Cuyo","tag":"El Valle de la Luna y paredones rojos de 150 m.","dias":"2 a 3 días","epoca":"Marzo a noviembre","vuelo":"1 h 50 min a San Juan","a":[{"n":"Circuito del Valle de la Luna","t":"naturaleza","d":"3 horas","s":"El Submarino, la Cancha de Bochas y el Hongo, en caravana guiada."},{"n":"Valle de la Luna con luna llena","t":"aventura","d":"Noche","s":"Recorrido nocturno en las noches de luna llena."},{"n":"Cañón de Talampaya","t":"naturaleza","d":"Medio día","s":"Paredones rojos, petroglifos y la Catedral, ya en La Rioja."},{"n":"Museo paleontológico","t":"cultura","d":"1 hora","s":"Ischigualasto tiene algunos de los dinosaurios más antiguos conocidos."},{"n":"Observatorio en Barreal","t":"cultura","d":"Noche","s":"Cielos limpísimos para observación astronómica en el Valle de Calingasta."},{"n":"Vinos sanjuaninos","t":"gastronomia","d":"Medio día","s":"Syrah y bodegas del Valle de Tulum."}]},{"id":"caba","m":[3,4,5,9,10,11],"img":"buenos-aires","n":"Buenos Aires","p":"ar-df","lat":-34.6,"lon":-58.38,"sc":"ciudad","reg":"Centro","tag":"Tango, cafés y barrios para caminar.","dias":"3 a 4 días","epoca":"Todo el año · primavera y otoño ideales","vuelo":"Punto de partida","a":[{"n":"San Telmo y La Boca","t":"cultura","d":"Día completo","s":"Feria de San Telmo los domingos y el Caminito de colores."},{"n":"Show de tango","t":"cultura","d":"Noche","s":"Cena show o milonga para bailar de verdad."},{"n":"Recoleta y Palermo","t":"cultura","d":"Día completo","s":"Cementerio de la Recoleta, MALBA, bosques de Palermo y el Jardín Japonés."},{"n":"Tigre y el Delta","t":"naturaleza","d":"Día completo","s":"Lanchas colectivas entre islas y el Puerto de Frutos."},{"n":"Parrilla y bodegón","t":"gastronomia","d":"Cena","s":"Bife de chorizo, provoleta y un buen vermú."},{"n":"Teatro Colón","t":"cultura","d":"2 horas","s":"Visita guiada a una de las mejores salas líricas del mundo."}]},{"id":"mdq","m":[1,2,12],"img":"","n":"Mar del Plata","p":"ar-ba","lat":-38,"lon":-57.55,"sc":"mar","reg":"Costa Atlántica","tag":"La Feliz: playa, puerto y alfajores.","dias":"3 a 7 días","epoca":"Diciembre a marzo","vuelo":"5 h en auto · 1 h en avión","a":[{"n":"Playas del sur","t":"relax","d":"Día completo","s":"Playas más amplias y tranquilas hacia Punta Mogotes y el Faro."},{"n":"Puerto y lobos marinos","t":"naturaleza","d":"Medio día","s":"La lobería del puerto y las lanchas amarillas."},{"n":"Rambla y Casino","t":"cultura","d":"Tarde","s":"El paseo clásico frente a los lobos marinos de piedra."},{"n":"Surf en Biología o Waikiki","t":"aventura","d":"Medio día","s":"Escuelas de surf para arrancar de cero."},{"n":"Rabas y pescado en el puerto","t":"gastronomia","d":"Almuerzo","s":"Cantinas del puerto con productos del día."},{"n":"Sierra de los Padres","t":"naturaleza","d":"Medio día","s":"Escapada a las sierras a 20 minutos de la costa."}]},{"id":"ibera","m":[4,5,6,7,8,9],"img":"","n":"Esteros del Iberá","p":"ar-cn","lat":-28.52,"lon":-57.17,"sc":"humedal","reg":"Litoral","tag":"Yacarés, carpinchos y ciervos de los pantanos.","dias":"3 a 4 días","epoca":"Marzo a noviembre","vuelo":"1 h 30 min a Posadas o Corrientes","a":[{"n":"Paseo en lancha por la laguna","t":"naturaleza","d":"2 horas","s":"Navegación entre embalsados para ver yacarés y aves a pocos metros."},{"n":"Colonia Carlos Pellegrini","t":"relax","d":"2 días","s":"Pueblo de calles de arena y posadas, base clásica para visitar el Iberá."},{"n":"Cabalgata por los esteros","t":"aventura","d":"Medio día","s":"Al ritmo del gaucho correntino."},{"n":"Avistaje de aves","t":"naturaleza","d":"Amanecer","s":"Más de 350 especies registradas en la región."},{"n":"Fauna reintroducida","t":"naturaleza","d":"Día completo","s":"Proyecto de reintroducción del yaguareté, el oso hormiguero y otras especies."},{"n":"Chamamé y chipá","t":"cultura","d":"Noche","s":"Música y comida típica correntina."}]}];const VB=[526,1085];
+const WA="5491130615149",IMG="../images/",SITE=true;
+const TYPES={aventura:["Aventura","#e07a4f"],naturaleza:["Naturaleza","#4ec9a8"],gastronomia:["Gastronomía","#d77fa1"],cultura:["Cultura","#7aa7e8"],relax:["Relax","#d4b483"]};
+const MES=["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"];
+const MESL=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+const MINOR=new Set(["vla","smandes","chalten"]);
+const LEFT=new Set(["iguazu","ibera","caba","mdq","madryn"]);
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+const byId=Object.fromEntries(DESTS.map(d=>[d.id,d]));
+const provN=k=>(PROVS.find(p=>p.k==k)||{}).n||"";
+const short=d=>d.n.replace(" y Península Valdés","").replace("Cataratas del ","").replace(" y Cafayate","").replace(" y Talampaya","");
+let filt="todo",mes=0,cur=null,trip=[],seen=[];
+const ls=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||"null");localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
+trip=(ls("gc-mapa-viaje")||[]).filter(k=>typeof k=="string");seen=(ls("gc-mapa-pasaporte")||[]).filter(id=>byId[id]);
+const save=()=>{ls("gc-mapa-viaje",trip);ls("gc-mapa-pasaporte",seen)};
+const K=(d,a)=>d+"::"+a;
+const toastEl=$("#toast");let tt;
+const toast=t=>{toastEl.textContent=t;toastEl.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove("on"),2600)};
+const okMes=d=>!mes||d.m.includes(mes);
+const okType=d=>filt=="todo"||d.a.some(a=>a.t==filt);
+
+/* escenas para destinos sin foto */
+function scene(k){
+ if(k=="mar")return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="sm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2445"/><stop offset=".55" stop-color="#d98c5f"/><stop offset="1" stop-color="#f2c48f"/></linearGradient></defs><rect width="400" height="300" fill="url(#sm)"/><circle cx="200" cy="172" r="46" fill="#ffe2b0"/><rect y="172" width="400" height="128" fill="#1d3b5e"/><rect y="172" width="400" height="3" fill="#ffe2b0" opacity=".6"/><path d="M150 196h100M120 214h160M90 234h220" stroke="#ffe2b0" stroke-width="3" opacity=".35"/><path d="M0 262Q120 244 240 266T400 256V300H0Z" fill="#c9a77a"/><path d="M300 206v-26l8 10 8-10v26z" fill="#e8e1d2"/></svg>`;
+ return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22305a"/><stop offset=".6" stop-color="#e09a62"/><stop offset="1" stop-color="#f5cf96"/></linearGradient></defs><rect width="400" height="300" fill="url(#sh)"/><circle cx="290" cy="150" r="34" fill="#ffe3b0"/><path d="M0 170Q200 160 400 172V300H0Z" fill="#3e7f86"/><path d="M0 178Q100 164 170 182V196H0ZM250 182Q330 166 400 178V192H250Z" fill="#4f7d4a"/>${Array.from({length:30},(_,i)=>{const x=i*14;return x>150&&x<250?"":`<path d="M${x} 300Q${x+4} 250 ${x+(i%3)*4} 214" stroke="#2c4a33" stroke-width="4" fill="none"/>`}).join("")}<path d="M150 236q30-10 70 0q14 3 30-2q-12 10-30 10q-40 2-70-8z" fill="#28331f"/><path d="M90 90q10-6 20 0q10-6 20 0M140 110q8-5 16 0q8-5 16 0" stroke="#1a1a1a" stroke-width="2.5" fill="none"/></svg>`;
+}
+const cover=d=>d.img?`<img src="${IMG}${d.img}.jpg" alt="" loading="lazy">`:scene(d.id=="mdq"?"mar":"humedal");
+const gallery=d=>d.img?[1,2,3,4].map(i=>`${IMG}destinos/${d.img}-${i}.jpg`):[];
+
+/* mapa */
+const svg=$("#map"),box=$("#mapbox"),prevEl=$("#prev");
+const FULL=[-34,-14,VB[0]+64,VB[1]+28];
+let vb=FULL.slice();
+const hasProv=new Set(DESTS.map(d=>d.p));
+let m=`<g id="provs">`+PROVS.map(p=>`<path class="prov ${hasProv.has(p.k)?"has":""} ${p.k=="mal"?"mal":""}" data-k="${p.k}" d="${p.d}" vector-effect="non-scaling-stroke"><title>${esc(p.n)}</title></path>`).join("")+`</g>`;
+m+=`<image class="wm" href="${IMG}logo.png" x="215" y="760" width="300" height="92"/>`;
+m+=`<text class="lbl" data-fs="15" x="${VB[0]-130}" y="600">Océano Atlántico</text><text class="lbl" data-fs="12" x="-26" y="520" transform="rotate(-90 -26 520)">Cordillera de los Andes</text>`;
+const mal=PROVS.find(p=>p.k=="mal");if(mal&&mal.lab)m+=`<text class="lbl" data-fs="11" x="${mal.lab[0]-34}" y="${mal.lab[1]-4}">Islas Malvinas</text>`;
+m+=`<g id="routes"></g>`;
+m+=DESTS.map((d,i)=>{const [x,y]=PINS[d.id],l=LEFT.has(d.id);
+ return `<g class="pin ${MINOR.has(d.id)?"minor":""}" style="--d:${.25+i*.05}s" data-id="${d.id}" tabindex="0" role="button" aria-label="${esc(d.n)}"><circle class="halo" cx="${x}" cy="${y}" r="6"/><circle class="dot" cx="${x}" cy="${y}" r="6"/><text x="${x}" y="${y}" data-l="${l?1:0}" text-anchor="${l?"end":"start"}">${esc(short(d))}</text></g>`}).join("");
+svg.innerHTML=m;
+const pinsEls=[...svg.querySelectorAll(".pin")];
+
+function upp(){const r=svg.getBoundingClientRect();return r.width?Math.max(vb[2]/r.width,vb[3]/r.height):1}
+function sizes(){const u=upp();svg.setAttribute("viewBox",vb.join(" "));
+ pinsEls.forEach(g=>{const [x,y]=PINS[g.dataset.id],t=g.querySelector("text"),big=g.classList.contains("sel");
+  g.querySelectorAll("circle").forEach(c=>c.setAttribute("r",(big?8:6)*u));g.querySelector(".dot").setAttribute("stroke-width",2.2*u);
+  t.setAttribute("font-size",13*u);t.setAttribute("stroke-width",4*u);t.setAttribute("x",x+(t.dataset.l=="1"?-12:12)*u);t.setAttribute("y",y+4.5*u)});
+ svg.querySelectorAll(".lbl").forEach(t=>t.setAttribute("font-size",t.dataset.fs*u));
+ svg.querySelectorAll(".num").forEach(c=>{c.setAttribute("r",9*u);c.setAttribute("cy",+c.dataset.y-17*u)});
+ svg.querySelectorAll(".numt").forEach(t=>{t.setAttribute("font-size",11*u);t.setAttribute("y",+t.dataset.y-13*u)});
+ box.classList.toggle("zoomed",vb[2]<FULL[2]*.7)}
+const ro=new ResizeObserver(sizes);ro.observe(svg);
+let anim;
+function zoomTo(t){cancelAnimationFrame(anim);const s=vb.slice(),t0=performance.now(),D=matchMedia("(prefers-reduced-motion:reduce)").matches?1:750;
+ const step=n=>{const p=Math.min(1,(n-t0)/D),e=1-Math.pow(1-p,3);vb=s.map((v,i)=>v+(t[i]-v)*e);sizes();if(p<1)anim=requestAnimationFrame(step)};anim=requestAnimationFrame(step);
+ $("#zout").hidden=t[2]>=FULL[2]*.99}
+function zoomPin(id){const [x,y]=PINS[id],w=FULL[2]*.42,h=FULL[3]*.42;
+ zoomTo([Math.max(FULL[0],Math.min(x-w/2,FULL[0]+FULL[2]-w)),Math.max(FULL[1],Math.min(y-h*.45,FULL[1]+FULL[3]-h)),w,h])}
+$("#zout").addEventListener("click",()=>zoomTo(FULL));
+
+function showPrev(g){if(matchMedia("(hover:none)").matches)return;const d=byId[g.dataset.id],r=g.querySelector(".dot").getBoundingClientRect(),b=box.getBoundingClientRect();
+ prevEl.innerHTML=`<div class="im">${cover(d)}</div><div class="t"><b>${esc(d.n)}</b><small>${esc(d.tag)}</small>${mes?(d.m.includes(mes)?`<span class="bd">Temporada ideal en ${MESL[mes-1]}</span>`:`<span class="bd" style="color:var(--mut)">Mejor época: ${esc(d.epoca)}</span>`):""}</div>`;
+ let x=r.left-b.left+r.width/2-115,y=r.top-b.top-prevEl.offsetHeight-14;
+ if(y<8)y=r.bottom-b.top+14;x=Math.max(8,Math.min(x,b.width-238));prevEl.style.left=x+"px";prevEl.style.top=y+"px";prevEl.classList.add("on")}
+svg.addEventListener("mouseover",e=>{const g=e.target.closest(".pin");if(g)showPrev(g)});
+svg.addEventListener("mouseout",e=>{const g=e.target.closest(".pin");if(g&&!g.contains(e.relatedTarget))prevEl.classList.remove("on")});
+svg.addEventListener("click",e=>{const g=e.target.closest(".pin");prevEl.classList.remove("on");if(g)return go(g.dataset.id);
+ const p=e.target.closest(".prov");if(p){const ds=DESTS.filter(d=>d.p==p.dataset.k);if(ds.length){const i=ds.findIndex(d=>d.id==cur);go(ds[(i+1)%ds.length].id)}}});
+svg.addEventListener("keydown",e=>{const g=e.target.closest(".pin");if(g&&(e.key=="Enter"||e.key==" ")){e.preventDefault();go(g.dataset.id)}});
+
+/* ruta */
+const tripDests=()=>[...new Set(trip.map(k=>k.split("::")[0]))].filter(id=>byId[id]);
+function hav(a,b){const R=6371,r=Math.PI/180,dl=(b.lat-a.lat)*r,dn=(b.lon-a.lon)*r,h=Math.sin(dl/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
+const kmTot=ids=>ids.slice(1).reduce((s,id,i)=>s+hav(byId[ids[i]],byId[id]),0);
+const fmt=n=>(Math.round(n/50)*50).toLocaleString("es-AR");
+function drawRoute(){const ids=tripDests();let s="";
+ for(let i=1;i<ids.length;i++){const [x1,y1]=PINS[ids[i-1]],[x2,y2]=PINS[ids[i]],mx=(x1+x2)/2,my=(y1+y2)/2,dx=x2-x1,dy=y2-y1,c=.22;
+  s+=`<path class="route" vector-effect="non-scaling-stroke" d="M${x1} ${y1}Q${mx-dy*c} ${my+dx*c} ${x2} ${y2}"/>`}
+ ids.forEach((id,i)=>{const [x,y]=PINS[id];s+=`<circle class="num" cx="${x}" cy="${y-16}" data-y="${y}" r="9"/><text class="numt" x="${x}" y="${y-12}" data-y="${y}">${i+1}</text>`});
+ $("#routes").innerHTML=s;
+ const ri=$("#rinfo");if(ids.length>1){$("#rtxt").innerHTML=`Tu ruta: <b>${ids.length} destinos</b> · ~${fmt(kmTot(ids))} km`;ri.classList.add("on")}else ri.classList.remove("on");sizes()}
+
+/* controles */
+$("#months").innerHTML=`<button class="ch m" data-m="0" aria-pressed="true">Cualquiera</button>`+MES.map((n,i)=>`<button class="ch m" data-m="${i+1}" aria-pressed="false">${n}</button>`).join("");
+$("#chips").innerHTML=`<button class="ch" data-f="todo" aria-pressed="true">Todo</button>`+Object.entries(TYPES).map(([k,[n,c]])=>`<button class="ch" data-f="${k}" aria-pressed="false"><i style="background:${c}"></i>${n}</button>`).join("");
+$("#months").addEventListener("click",e=>{const b=e.target.closest(".ch");if(!b)return;mes=+b.dataset.m;
+ $("#months").querySelectorAll(".ch").forEach(c=>c.setAttribute("aria-pressed",c===b));applyF();render();
+ if(mes)toast(`${DESTS.filter(d=>d.m.includes(mes)).length} destinos en temporada ideal en ${MESL[mes-1]}`)});
+$("#chips").addEventListener("click",e=>{const b=e.target.closest(".ch");if(!b)return;filt=b.dataset.f;
+ $("#chips").querySelectorAll(".ch").forEach(c=>c.setAttribute("aria-pressed",c===b));applyF();render()});
+function applyF(){pinsEls.forEach(g=>{const d=byId[g.dataset.id];g.classList.toggle("dim",!okType(d)||!okMes(d));g.classList.toggle("ideal",!!mes&&d.m.includes(mes))});$("#legM").hidden=!mes}
+
+/* buscador */
+const q=$("#q"),sug=$("#sug");let hits=[],hi=0;
+function search(t){t=norm(t.trim());if(!t)return[];const r=[];
+ DESTS.forEach(d=>{const pn=provN(d.p);if(norm(d.n+" "+pn+" "+d.reg).includes(t))r.push({d,l:d.n,s:pn+" · "+d.reg,w:norm(d.n).startsWith(t)?0:1});
+  d.a.forEach(a=>{if(norm(a.n+" "+a.s).includes(t))r.push({d,l:a.n,s:d.n,w:2,a:a.n})})});
+ return r.sort((x,y)=>x.w-y.w).slice(0,8)}
+function drawSug(){sug.innerHTML=hits.length?hits.map((h,j)=>`<button type="button" role="option" class="${j==hi?"hi":""}" data-j="${j}">${h.d.img?`<img src="${IMG}${h.d.img}.jpg" alt="">`:`<span class="ph"></span>`}<span><b>${esc(h.l)}</b><small>${esc(h.s)}</small></span></button>`).join(""):`<div style="padding:14px;color:var(--mut)">No lo encontramos. Probá con una provincia o una actividad.</div>`;sug.classList.add("on")}
+q.addEventListener("input",()=>{hits=search(q.value);hi=0;q.value.trim()?drawSug():sug.classList.remove("on")});
+q.addEventListener("keydown",e=>{if(!sug.classList.contains("on"))return;
+ if(e.key=="ArrowDown"){hi=Math.min(hi+1,hits.length-1);drawSug();e.preventDefault()}else if(e.key=="ArrowUp"){hi=Math.max(hi-1,0);drawSug();e.preventDefault()}
+ else if(e.key=="Enter"&&hits[hi])pick(hits[hi]);else if(e.key=="Escape")sug.classList.remove("on")});
+sug.addEventListener("click",e=>{const b=e.target.closest("button");if(b)pick(hits[+b.dataset.j])});
+document.addEventListener("click",e=>{if(!e.target.closest(".srch"))sug.classList.remove("on")});
+function pick(h){sug.classList.remove("on");q.value="";go(h.d.id,h.a,true)}
+
+/* ruleta */
+let spinning=false;
+$("#spin").addEventListener("click",()=>{if(spinning)return;const pool=DESTS.filter(d=>okType(d)&&okMes(d)&&d.id!=cur);if(!pool.length)return toast("No hay destinos con esos filtros");
+ spinning=true;zoomTo(FULL);box.scrollIntoView({behavior:"smooth",block:"center"});
+ const win=pool[Math.floor(Math.random()*pool.length)],n=16+Math.floor(Math.random()*5);let i=0;
+ const tick=()=>{pinsEls.forEach(g=>g.classList.remove("hot"));const id=i<n-1?pool[Math.floor(Math.random()*pool.length)].id:win.id;
+  svg.querySelector(`.pin[data-id="${id}"]`).classList.add("hot");i++;
+  if(i<n)setTimeout(tick,60+i*i*1.6);else setTimeout(()=>{pinsEls.forEach(g=>g.classList.remove("hot"));spinning=false;toast(`¡Te tocó ${win.n}!`);go(win.id,null,true)},450)};tick()});
+
+/* ficha */
+const panel=$("#panel");
+const yt=t=>"https://www.youtube.com/results?search_query="+encodeURIComponent(t);
+const gm=t=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(t+", Argentina");
+const I={play:`<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>`,pin:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>`,lnk:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>`};
+function render(focusAct){
+ pinsEls.forEach(g=>g.classList.toggle("sel",g.dataset.id==cur));
+ svg.querySelectorAll(".prov").forEach(p=>p.classList.toggle("sel",!!cur&&byId[cur].p==p.dataset.k));sizes();
+ if(!cur){
+  let list=DESTS.filter(okType);if(mes)list=[...list].sort((a,b)=>b.m.includes(mes)-a.m.includes(mes));
+  panel.innerHTML=`<div class="ih fade"><div class="eye">${mes?"Viajando en "+MESL[mes-1]:"Explorá"}</div><h2>${filt!="todo"?esc(TYPES[filt][0])+" <em>en Argentina</em>":mes?"Lo mejor para ir <em>en "+MESL[mes-1]+"</em>":"Elegí tu <em>próximo destino</em>"}</h2><p>${mes?DESTS.filter(d=>okType(d)&&d.m.includes(mes)).length+" de "+list.length+" destinos en temporada ideal.":list.length+" destinos."} Tocá uno, girá la ruleta o buscalo arriba.</p></div>
+  <div class="grid">${list.map((d,i)=>`<button class="dc" style="--d:${i*.04}s" data-go="${d.id}">${cover(d)}${mes&&d.m.includes(mes)?`<span class="bdg">Temporada ideal</span>`:""}${seen.includes(d.id)?`<span class="stamp" title="Ya lo exploraste">✓</span>`:""}<span class="c"><b>${esc(d.n)}</b><small>${esc(d.reg)} · ${esc(d.dias)}</small></span></button>`).join("")}</div>`;return}
+ const d=byId[cur],i=DESTS.indexOf(d),acts=d.a.filter(a=>filt=="todo"||a.t==filt),g=gallery(d);
+ const prev=DESTS[(i-1+DESTS.length)%DESTS.length],next=DESTS[(i+1)%DESTS.length];
+ panel.innerHTML=`<div class="fade">
+ <div class="gal"><div class="gs" id="gs">${g.length?g.map((s,j)=>`<img src="${s}" alt="${esc(d.n)}, foto ${j+1}" ${j?'loading="lazy"':""}>`).join(""):cover(d)}</div>
+  ${g.length>1?`<div class="dots" id="dots">${g.map((_,j)=>`<i class="${j?"":"on"}"></i>`).join("")}</div><div class="gnav"><button type="button" data-g="-1" aria-label="Foto anterior">‹</button><button type="button" data-g="1" aria-label="Foto siguiente">›</button></div>`:""}
+  <div class="cap"><div class="eye">${esc(d.reg)} · ${esc(provN(d.p))}</div><h2>${esc(d.n)}</h2></div></div>
+ <p class="tagl">${esc(d.tag)}</p>
+ <div class="facts"><div><small>Días ideales</small><b>${esc(d.dias)}</b></div><div><small>Cuándo ir</small><b>${esc(d.epoca)}</b></div><div><small>Desde Buenos Aires</small><b>${esc(d.vuelo)}</b></div></div>
+ <div class="cal">${MES.map((n,j)=>`<span class="${d.m.includes(j+1)?"ok":""} ${mes==j+1?"cur":""}">${n}</span>`).join("")}</div><div class="calk">En verde, la temporada ideal${mes?(d.m.includes(mes)?` · ${MESL[mes-1]} es buen momento`:` · ${MESL[mes-1]} no es la mejor época`):""}.</div>
+ <div class="dact"><a class="pill" href="${yt(d.n+" Argentina qué hacer")}" target="_blank" rel="noopener">${I.play}Videos</a><a class="pill" href="${gm(d.n)}" target="_blank" rel="noopener">${I.pin}Google Maps</a>${SITE&&d.img?`<a class="pill" href="/${d.img}">Guía completa</a>`:""}<button class="pill" type="button" data-share>${I.lnk}Compartir</button><button class="pill pri" type="button" data-all>Sumar destino a mi viaje</button></div>
+ <div class="acts-h"><h3>Qué <em>hacer</em></h3><small>${acts.length} ${filt=="todo"?"experiencias":esc(TYPES[filt][0].toLowerCase())}</small></div>
+ <div class="acts">${acts.map((a,j)=>{const on=trip.includes(K(d.id,a.n)),[tn,tc]=TYPES[a.t];return `<article class="act ${on?"picked":""}" style="--d:${j*.05}s" data-a="${esc(a.n)}"><div class="meta"><span class="tag"><i style="background:${tc}"></i>${tn}</span><span>· ${esc(a.d)}</span></div><h4>${esc(a.n)}</h4><p>${esc(a.s)}</p><div class="row"><a class="pill" href="${yt(a.n+" "+short(d))}" target="_blank" rel="noopener">${I.play}Video</a><a class="pill" href="${gm(a.n+" "+short(d))}" target="_blank" rel="noopener">${I.pin}Mapa</a><button class="pill add" type="button" aria-pressed="${on}" data-add="${esc(a.n)}">${on?"En mi viaje ✓":"+ Sumar"}</button></div></article>`}).join("")||`<div class="empty">Este destino no tiene experiencias de ${esc(TYPES[filt][0].toLowerCase())}. Probá con “Todo”.</div>`}</div>
+ <div class="nav2"><button class="pill" type="button" data-go="${prev.id}">← ${esc(short(prev))}</button><button class="pill" type="button" data-home>Todos los destinos</button><button class="pill" type="button" data-go="${next.id}">${esc(short(next))} →</button></div></div>`;
+ const gs=$("#gs");if(gs&&g.length>1)gs.addEventListener("scroll",()=>{const k=Math.round(gs.scrollLeft/gs.clientWidth);document.querySelectorAll("#dots i").forEach((x,j)=>x.classList.toggle("on",j==k))},{passive:true});
+ if(focusAct){const el=[...panel.querySelectorAll(".act")].find(x=>x.dataset.a==focusAct);if(el)setTimeout(()=>{el.scrollIntoView({behavior:"smooth",block:"center"});el.style.borderColor="var(--ac)"},300)}
+}
+function addItem(k){if(!trip.includes(k)){trip.push(k);save();bar(true);drawRoute();return true}return false}
+document.addEventListener("click",e=>{const t=e.target.closest("[data-go],[data-home],[data-add],[data-all],[data-share],[data-g],[data-open]");if(!t)return;
+ if(t.dataset.go)go(t.dataset.go,null,true);
+ else if(t.hasAttribute("data-home"))home();
+ else if(t.dataset.g){const gs=$("#gs");gs.scrollBy({left:gs.clientWidth*+t.dataset.g,behavior:"smooth"})}
+ else if(t.hasAttribute("data-open"))openD();
+ else if(t.dataset.add){const k=K(cur,t.dataset.add);if(trip.includes(k)){trip=trip.filter(x=>x!=k);save();bar();drawRoute()}else{addItem(k);toast("Sumado a tu viaje")}
+  const on=trip.includes(k);t.setAttribute("aria-pressed",on);t.textContent=on?"En mi viaje ✓":"+ Sumar";t.closest(".act").classList.toggle("picked",on)}
+ else if(t.hasAttribute("data-all")){if(!tripDests().includes(cur)){addItem(K(cur,"*"));toast(`${byId[cur].n} sumado a tu ruta`)}else toast("Ya está en tu ruta")}
+ else if(t.hasAttribute("data-share"))copy(base()+"#"+cur,"Link copiado. Pegalo en WhatsApp o en tus historias.")});
+function go(id,act,scroll){if(!byId[id])return;cur=id;try{history.replaceState(null,"","#"+id)}catch(e){}
+ if(!seen.includes(id)){seen.push(id);save();bar();const n=seen.length;if(n==3)toast("Pasaporte: 3 sellos. ¡Ya sos viajero!");else if(n==8)toast("Medio país explorado. ¡Vas por buen camino!");else if(n==DESTS.length)toast("¡Recorriste todo el país! Armá tu viaje y cotizalo.")}
+ zoomPin(id);render(act);
+ if(innerWidth<=860)setTimeout(()=>panel.scrollIntoView({behavior:"smooth",block:"start"}),act?0:600);else if(scroll)panel.scrollIntoView({behavior:"smooth",block:"start"})}
+function home(){cur=null;try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}zoomTo(FULL);render();panel.scrollIntoView({behavior:"smooth",block:"start"})}
+
+/* mi viaje */
+const drw=$("#drw");
+const base=()=>location.href.split("#")[0];
+async function copy(t,ok){try{await navigator.clipboard.writeText(t);toast(ok)}catch(e){toast("No se pudo copiar desde acá")}}
+function groups(){const g={};trip.forEach(k=>{const [d,a]=k.split("::");if(!byId[d])return;g[d]=g[d]||[];if(a!="*")g[d].push(a)});return g}
+function msg(){let t="¡Hola GemiCheck! Armé este viaje en el mapa interactivo y quiero cotizarlo:\n";
+ Object.entries(groups()).forEach(([d,as],i)=>{t+=`\n${i+1}. *${byId[d].n}*\n`+(as.length?as.map(a=>"• "+a).join("\n")+"\n":"")});
+ const c=$("#cuando").value.trim();if(c)t+="\nCuándo / quiénes: "+c;return t}
+function bar(b){const ids=tripDests(),n=trip.filter(k=>!k.endsWith("::*")).length;
+ $("#barTxt").innerHTML=ids.length?`<b>${ids.length}</b> destino${ids.length>1?"s":""}${n?` · ${n} experiencia${n>1?"s":""}`:""}`:"Tu viaje está vacío";
+ $("#ring").style.strokeDashoffset=94.2*(1-seen.length/DESTS.length);$("#ringN").textContent=seen.length;$("#ppT").textContent=`${seen.length} de ${DESTS.length}`;
+ if(b){const el=$("#bar");el.classList.remove("bump");void el.offsetWidth;el.classList.add("bump")}}
+function drawTrip(){const g=groups(),ids=Object.keys(g);
+ $("#km").innerHTML=ids.length>1?`Ruta de <b>${ids.length} destinos</b> · aprox. <b>${fmt(kmTot(ids))} km</b> en línea recta`:"";
+ $("#tl").innerHTML=ids.length?ids.map((d,i)=>`<div class="st"><h3><i>${i+1}</i>${esc(byId[d].n)}</h3><ul>${g[d].map(a=>`<li><span>${esc(a)}</span><button type="button" data-rm="${esc(K(d,a))}">Quitar</button></li>`).join("")}<li><span style="color:var(--mut)">${g[d].length?"":"Destino completo"}</span><button type="button" data-rmd="${d}">Quitar destino</button></li></ul></div>`).join(""):`<div class="empty">Todavía no sumaste nada. Abrí un destino y tocá “+ Sumar” en lo que te guste.</div>`;
+ $("#wa").href=`https://wa.me/${WA}?text=`+encodeURIComponent(ids.length?msg():"¡Hola GemiCheck! Quiero armar un viaje por Argentina.")}
+function openD(){drawTrip();drw.classList.add("on");drw.querySelector(".x").focus()}
+drw.addEventListener("click",e=>{if(e.target.closest("[data-close]")){drw.classList.remove("on");return}
+ const r=e.target.closest("[data-rm]"),rd=e.target.closest("[data-rmd]");
+ if(r)trip=trip.filter(x=>x!=r.dataset.rm);else if(rd)trip=trip.filter(x=>!x.startsWith(rd.dataset.rmd+"::"));else return;
+ save();bar();drawTrip();drawRoute();if(cur)render()});
+document.addEventListener("keydown",e=>{if(e.key=="Escape")drw.classList.remove("on")});
+$("#cuando").addEventListener("input",drawTrip);
+$("#cpM").addEventListener("click",()=>copy(msg(),"Mensaje copiado"));
+$("#cpR").addEventListener("click",()=>{const ids=tripDests();if(!ids.length)return toast("Primero sumá algún destino");copy(base()+"#ruta-"+ids.join("-"),"Link de tu ruta copiado. ¡Compartilo!")});
+$("#navWa").href=`https://wa.me/${WA}?text=`+encodeURIComponent("¡Hola GemiCheck! Vengo del mapa interactivo y quiero consultar por un viaje.");
+
+/* inicio */
+function start(){const h=location.hash.slice(1);
+ if(h.startsWith("ruta-")){const ids=h.slice(5).split("-").filter(id=>byId[id]);ids.forEach(id=>{if(!tripDests().includes(id))trip.push(K(id,"*"))});save();bar();drawRoute();cur=null;render();if(ids.length)toast(`Te compartieron una ruta de ${ids.length} destinos`);return}
+ if(byId[h]){cur=h;if(!seen.includes(h)){seen.push(h);save();bar()}render();setTimeout(()=>zoomPin(h),700)}else{cur=null;render()}}
+window.addEventListener("hashchange",start);
+applyF();bar();drawRoute();start();sizes();
+}
+</script>
+</body>
+</html>
