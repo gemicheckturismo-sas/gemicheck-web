@@ -1862,6 +1862,25 @@
     .cat-card-title { font-size: 18px; }
     .cat-card-sub { font-size: 11px; }
   }
+
+  /* Hero: título más contenido en compu */
+  @media (min-width: 901px) {
+    .hero-video-fs .hero-inner { max-width: 860px; }
+    .hero-video-fs .hero-title { font-size: clamp(44px, 4.4vw, 66px); line-height: 1.04; letter-spacing: -1.5px; margin-bottom: 26px; }
+  }
+  /* Bloque mapa interactivo */
+  .mapa-cta { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:28px; align-items:center; background:radial-gradient(ellipse at 90% 10%,rgba(212,180,131,.16),transparent 55%),linear-gradient(135deg,var(--surface) 0%,var(--surface-hover) 100%); border:1px solid var(--border); border-left:3px solid var(--accent); border-radius:16px; padding:28px 32px; }
+  .mapa-cta .eyeb { font-size:11px; letter-spacing:2px; color:var(--accent); text-transform:uppercase; margin-bottom:6px; }
+  .mapa-cta h3 { font-family:'Fraunces',serif; font-weight:300; font-size:clamp(22px,2.8vw,32px); line-height:1.1; color:var(--ink); }
+  .mapa-cta h3 em { font-style:italic; color:var(--accent); }
+  .mapa-cta p { font-size:14px; color:var(--ink-muted); margin-top:8px; max-width:460px; }
+  .mapa-cta .go { display:inline-flex; align-items:center; gap:8px; margin-top:16px; padding:12px 24px; border-radius:100px; background:var(--accent); color:var(--bg); font-size:13px; font-weight:600; text-decoration:none; transition:all .3s var(--ease); }
+  .mapa-cta .go:hover { background:var(--accent-hot); transform:translateY(-2px); }
+  .mapa-chips { display:flex; flex-wrap:wrap; gap:8px; justify-content:flex-end; }
+  .mapa-chips a { display:inline-flex; align-items:center; gap:7px; padding:10px 16px; border-radius:100px; border:1px solid var(--border-strong); color:var(--ink); font-size:13.5px; text-decoration:none; transition:all .3s var(--ease); }
+  .mapa-chips a:hover { border-color:var(--accent); color:var(--accent); }
+  .mapa-chips i { width:8px; height:8px; border-radius:50%; display:inline-block; }
+  @media (max-width: 800px) { .mapa-cta { grid-template-columns:1fr; padding:22px; } .mapa-chips { justify-content:flex-start; } }
 </style>
 </head>
 <body>
@@ -1873,6 +1892,7 @@
     </a>
     <ul class="nav-links">
       <li><a href="#destinos">Destinos</a></li>
+      <li><a href="/mapa">Mapa</a></li>
       <li><a href="#nosotros">Nosotros</a></li>
       <li><a href="/quiz">Quiz</a></li>
       <li><a href="#cotizar">Cotizar</a></li>
@@ -1902,7 +1922,10 @@
           Armá tu viaje
           <svg class="btn-arrow" viewBox="0 0 16 16" fill="none"><path d="M3 13L13 3M13 3H6M13 3V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
         </a>
-        <a href="#destinos" class="btn btn-ghost">Ver destinos</a>
+        <a href="/mapa" class="btn btn-ghost">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          Explorá Argentina en el mapa
+        </a>
       </div>
       <a href="https://g.page/r/CagcIAklS46tEBM" target="_blank" class="hero-trust">
         <span class="hero-trust-stars">★★★★★</span>
@@ -1946,6 +1969,28 @@
       </div>
       <div style="flex-shrink:0;padding:12px 24px;border-radius:100px;border:1px solid var(--border-strong);color:var(--ink);font-size:13px;font-weight:600;white-space:nowrap">Jugar →</div>
     </a>
+  </div>
+</section>
+
+<section style="background:var(--bg);padding:0">
+  <div class="container" style="padding-top:12px;padding-bottom:0">
+    <div class="mapa-cta">
+      <div>
+        <div class="eyeb">NUEVO · MAPA INTERACTIVO</div>
+        <h3>Conocé Argentina y sus <em>puntos turísticos</em></h3>
+        <p>Elegí qué querés vivir y cuándo viajás: el mapa te muestra a dónde ir, la mejor época para cada actividad, las fiestas y los findes largos.</p>
+        <a class="go" href="/mapa">Abrir el mapa →</a>
+      </div>
+      <div class="mapa-chips">
+        <a href="/mapa#nieve"><i style="background:#dfeaf5"></i>Nieve</a>
+        <a href="/mapa#trekking"><i style="background:#a3c46c"></i>Trekking</a>
+        <a href="/mapa#vino"><i style="background:#9b3d5a"></i>Vinos</a>
+        <a href="/mapa#fauna"><i style="background:#e0b04f"></i>Ballenas y fauna</a>
+        <a href="/mapa#glaciares"><i style="background:#7fd0e0"></i>Glaciares</a>
+        <a href="/mapa#playa"><i style="background:#5fb4d9"></i>Playa</a>
+        <a href="/mapa#fiestas"><i style="background:#f2c27b"></i>Fiestas y findes largos</a>
+      </div>
+    </div>
   </div>
 </section>
 
