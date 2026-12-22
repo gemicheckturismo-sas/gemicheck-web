@@ -29,8 +29,13 @@ const DESTINOS = {
 };
 // Música de cada destino (carpeta musica/). Para cambiar una, reemplazar el .mp3 con el mismo nombre.
 const MUSICA = {
-"01":"mendoza","02":"lagos","03":"iguazu","04":"salta","05":"jujuy","06":"cordoba","07":"lagos","08":"lagos",
+"01":"mendoza","02":"lagos","03":"iguazu","04":"jujuy","05":"jujuy","06":"cordoba","07":"lagos","08":"lagos",
 "09":"patagonia","10":"patagonia","11":"patagonia","12":"mar","13":"lagos","14":"mendoza","15":"buenos-aires",
 "16":"florianopolis","17":"rio","18":"buzios","19":"punta-cana","20":"aruba","21":"cancun","22":"disney",
 "23":"europa-clasica","24":"italia-espana","25":"londres-europa"
+};
+// Crédito obligatorio por licencia (CC BY 4.0). No sacarlo mientras se use ese tema.
+const CREDITO = {
+"cancun":"Mariachi Snooze","punta-cana":"Notanico Merengue","aruba":"Beachfront Celebration","iguazu":"Chee Zee Jungle","florianopolis":"Blobby Samba",
+"cordoba":"No Frills Cumbia","europa-clasica":"Canon in D Major","londres-europa":"Thaxted","disney":"Dance of the Sugar Plum Fairies"
 };

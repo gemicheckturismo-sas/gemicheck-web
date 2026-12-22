@@ -49,13 +49,14 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset
 .end{text-align:center;padding-block:44px 60px}
 .end h2{font-size:32px;margin-bottom:10px}.end p{color:var(--soft)}
 .wa{display:block;background:var(--gold);color:#14110b;font-weight:600;padding:16px;border-radius:8px;text-decoration:none;margin:24px 0 18px}
+#cr{font-size:13px;margin-top:22px}#cr[hidden]{display:none}#cr a{color:inherit}
 .end nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 24px}
 .end nav a{color:var(--ink);min-height:44px;display:flex;align-items:center}
 </style>
 <section class="pl"><div class="in"><h2 id="pt"></h2><ul id="pls"></ul></div></section>
 <section class="end in"><h2>De lo demás nos ocupamos nosotros</h2><p>Somos Cris y Gonza. Escribinos y te contamos todo lo que viene en tu viaje.</p>
 <a class="wa" id="wa">Escribirnos por WhatsApp</a>
-<nav><a href="https://www.instagram.com/gemicheck.turismo">Instagram</a><a href="https://www.gemicheck.com.ar">gemicheck.com.ar</a></nav></section>
+<nav><a href="https://www.instagram.com/gemicheck.turismo">Instagram</a><a href="https://www.gemicheck.com.ar">gemicheck.com.ar</a></nav><p id="cr" hidden></p></section>
 </main>
 
 <script src="/regalo/destinos.js"></script>
@@ -80,6 +81,7 @@ function foil(){const r=c.getBoundingClientRect(),s=Math.min(devicePixelRatio||1
  const X=w*.76,Y=h*.29,R=w*.06;x.beginPath();x.arc(X,Y-R*1.5,R,Math.PI*.85,Math.PI*.15);x.lineTo(X,Y);x.closePath();x.fill();x.fillStyle='#e2c593';x.beginPath();x.arc(X,Y-R*1.5,R*.38,0,7);x.fill();
  x.fillStyle='#3b2c14';x.textAlign='center';x.font=`italic 400 ${w*.085}px Fraunces,Georgia,serif`;x.fillText('Raspá acá',w/2,h*.9)}
 function open(){if(done)return;done=true;$('sc').classList.add('ok');$('skip').hidden=true;$('hi').textContent='¡Te vas a '+nom+'!';$('sub').textContent='Mirá el video y seguí bajando.';vd.setAttribute('aria-label','Video de '+nom);vd.currentTime=0;vd.play().catch(()=>{vd.controls=true});
+ const cr=CREDITO[MUSICA[v]];$('cr').hidden=!cr;if(cr)$('cr').innerHTML=`Música: “${cr}”, Kevin MacLeod (<a href="https://incompetech.com">incompetech.com</a>). Licencia <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons BY 4.0</a>. Fragmento.`;
  $('pt').textContent='Lo que te espera en '+nom;$('pls').innerHTML=pl.map(p=>`<li><h3>${p[0]}</h3><p>${p[1]}</p></li>`).join('');$('rest').hidden=false}
 function rub(e){if(done)return;const r=c.getBoundingClientRect(),p=[e.clientX-r.left,e.clientY-r.top];x.globalCompositeOperation='destination-out';x.lineWidth=46;x.lineCap='round';x.lineJoin='round';x.beginPath();x.moveTo(...(last||p));x.lineTo(p[0]+.1,p[1]);x.stroke();x.globalCompositeOperation='source-over';last=p;
  if(++mv%8==0)check()}
