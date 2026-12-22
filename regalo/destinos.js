@@ -27,3 +27,10 @@ const DESTINOS = {
 "24":["Italia y España",[["Roma","Coliseo, Foros Imperiales y una carbonara de verdad."],["Florencia","El David y el atardecer en Piazzale Michelangelo."],["Venecia","Vaporetto por el Gran Canal y un spritz en San Marcos."],["Madrid","Plaza Mayor, el Retiro y tapas en La Latina."]]],
 "25":["Londres y Europa",[["Londres","Big Ben, Tower Bridge y una tarde en Covent Garden."],["París","Llegar en tren bajo el mar y pasear de noche."],["Ámsterdam","Canales, Van Gogh y la ciudad en bici."],["Roma","Coliseo, Trastevere y un cacio e pepe."]]]
 };
+// Música de cada destino (carpeta musica/). Para cambiar una, reemplazar el .mp3 con el mismo nombre.
+const MUSICA = {
+"01":"mendoza","02":"lagos","03":"iguazu","04":"salta","05":"jujuy","06":"cordoba","07":"lagos","08":"lagos",
+"09":"patagonia","10":"patagonia","11":"patagonia","12":"mar","13":"lagos","14":"san-juan","15":"buenos-aires",
+"16":"florianopolis","17":"rio","18":"buzios","19":"punta-cana","20":"aruba","21":"cancun","22":"disney",
+"23":"europa-clasica","24":"italia-espana","25":"londres-europa"
+};

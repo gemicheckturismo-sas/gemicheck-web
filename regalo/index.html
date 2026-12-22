@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GemiCheck Sorpresa</title>
-<meta name="claude:search" content="Página de regalo de GemiCheck: la persona escanea el QR de su tarjeta, raspa una lámina dorada con el dedo y descubre el destino del viaje que le regalaron, con un video del lugar y planes para hacer.">
+<meta name="claude:search" content="Página de regalo de GemiCheck: la persona escanea el QR de su tarjeta, raspa una lámina dorada con el dedo y descubre el destino del viaje que le regalaron, con música de la zona, un video del lugar y planes para hacer.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0a0e1a">
 <link rel="icon" href="/favicons/favicon.ico">
@@ -28,9 +28,12 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset
 .ok canvas{opacity:0;pointer-events:none}
 .lk{background:none;border:0;color:var(--soft);font:inherit;font-size:14px;text-decoration:underline;min-height:44px;cursor:pointer}
 #rest[hidden]{display:none}
+#snd{position:fixed;top:12px;right:12px;z-index:5;width:46px;height:46px;border-radius:50%;border:1px solid #f4eee440;background:#0a0e1acc;color:var(--ink);display:grid;place-items:center;cursor:pointer}
+#snd[hidden]{display:none}#snd .x{display:none}#snd[aria-pressed=true] .x{display:block}#snd[aria-pressed=true] .w{display:none}
 </style>
 </head>
 <body>
+<button id="snd" type="button" aria-label="Silenciar la música" aria-pressed="false" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="w" d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="x" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
 <header class="top in">
   <img class="logo" alt="GemiCheck, tu viaje listo">
   <div><h1 id="hi" aria-live="polite">Esto es para vos</h1><p id="sub" style="margin-top:10px">Raspá con el dedo y descubrí a dónde te vas.</p></div>
@@ -84,7 +87,14 @@ function check(){const a=x.getImageData(0,0,c.width,c.height).data;let n=0,t=0;f
 c.addEventListener('pointerdown',e=>{try{c.setPointerCapture(e.pointerId)}catch(_){}last=null;rub(e)});
 c.addEventListener('pointermove',e=>{if(e.buttons)rub(e)});c.addEventListener('pointerup',()=>{if(!done)check()});
 $('skip').onclick=open;vd.onclick=()=>{if(done&&vd.paused)vd.play()};foil();document.fonts?.ready.then(()=>{if(!mv)foil()});
-if(!WEB){const s=document.createElement('select');s.id='demo';s.setAttribute('aria-label','Vista previa: elegir destino');s.style.cssText='font:16px Inter,sans-serif;padding:10px;min-height:44px;background:#141a2e;color:#f4eee4;border:1px solid #565a6b;border-radius:6px';s.innerHTML=Object.entries(DESTINOS).sort().map(([k,d])=>`<option value="${k}">Vista previa: ${d[0]}</option>`).join('');s.onchange=()=>{v=s.value;done=false;mv=0;last=null;$('sc').classList.remove('ok');$('rest').hidden=true;$('skip').hidden=false;$('hi').textContent='Esto es para vos';$('sub').textContent='Raspá con el dedo y descubrí a dónde te vas.';load();foil()};document.querySelector('.top').prepend(s)}
+if(!WEB){const s=document.createElement('select');s.id='demo';s.setAttribute('aria-label','Vista previa: elegir destino');s.style.cssText='font:16px Inter,sans-serif;padding:10px;min-height:44px;background:#141a2e;color:#f4eee4;border:1px solid #565a6b;border-radius:6px';s.innerHTML=Object.entries(DESTINOS).sort().map(([k,d])=>`<option value="${k}">Vista previa: ${d[0]}</option>`).join('');s.onchange=()=>{v=s.value;done=false;mv=0;last=null;$('sc').classList.remove('ok');$('rest').hidden=true;$('skip').hidden=false;$('hi').textContent='Esto es para vos';$('sub').textContent='Raspá con el dedo y descubrí a dónde te vas.';load();mu.src=R+'musica/'+MUSICA[v]+'.mp3';if(on&&!quiet)mu.play().catch(()=>{});foil()};document.querySelector('.top').prepend(s)}
+// Música: el celular recién permite sonido cuando la persona toca la pantalla.
+const mu=new Audio(R+'musica/'+MUSICA[v]+'.mp3'),sb=$('snd');mu.loop=true;mu.preload='auto';let quiet=false,on=false;
+const EV=['pointerdown','pointerup','touchend','click','keydown'];
+function tune(){if(on||quiet)return;mu.play().then(()=>{on=true;sb.hidden=false;EV.forEach(e=>removeEventListener(e,tune,true))}).catch(()=>{})}
+EV.forEach(e=>addEventListener(e,tune,true));
+sb.onclick=()=>{quiet=!quiet;sb.setAttribute('aria-pressed',quiet);quiet?mu.pause():mu.play().catch(()=>{})};
+document.addEventListener('visibilitychange',()=>{if(!on)return;document.hidden?mu.pause():quiet||mu.play().catch(()=>{})});
 addEventListener('resize',()=>{if(!mv&&!done)foil()});
 }
 </script>
