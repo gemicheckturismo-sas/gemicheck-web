@@ -18,6 +18,7 @@ input,select,textarea{font:16px/1.4 Inter,sans-serif;padding:11px 12px;border:1p
 button,.b{font:600 16px Inter,sans-serif;min-height:48px;border-radius:6px;border:1px solid var(--bg);cursor:pointer;background:var(--bg);color:#fff;padding:0 18px;display:grid;place-items:center;text-decoration:none}
 .b{background:#fff;color:var(--bg)}
 :focus-visible{outline:2px solid #8a6a35;outline-offset:2px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.note{font-size:14px;color:#5d5a53;margin-top:-8px}.note.mal{color:#a3231b;font-weight:600}
 .pv{background:var(--gold);display:flex;flex-wrap:wrap;gap:28px;align-items:center;justify-content:center;padding:32px 16px}
 .card{width:106mm;height:156mm;position:relative;overflow:hidden;display:flex;flex-direction:column;padding:15mm 14mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .pv .card{zoom:.82}
@@ -29,6 +30,7 @@ button,.b{font:600 16px Inter,sans-serif;min-height:48px;border-radius:6px;borde
 .a>div,.a>img{position:relative}
 .z{background:#f6efe3;color:var(--ink);text-align:center;align-items:center;justify-content:space-between}
 .z .t{font:400 8.4mm/1.12 Fraunces,Georgia,serif;text-wrap:balance}
+.z .fe{font:500 4.3mm/1.35 Inter,sans-serif;margin-top:4mm;white-space:pre-line;text-wrap:balance}.z .fe:empty{display:none}
 .z .q{width:44mm;height:44mm;margin:auto}.z .q svg{width:100%;height:100%;display:block}
 .z .s{font:italic 400 5mm/1.25 Fraunces,Georgia,serif;margin-top:4mm}
 .z .c{font:500 3.1mm/1.65 Inter,sans-serif}
@@ -44,13 +46,15 @@ button,.b{font:600 16px Inter,sans-serif;min-height:48px;border-radius:6px;borde
 <label>Para quién es<input id="para" maxlength="24" value="Sofía"></label>
 <label>Quién lo regala<input id="de" maxlength="40" value="Martín"></label>
 <label>Destino<select id="k"></select></label>
+<div class="two"><label>Ida<input id="ida" type="date"></label><label>Vuelta<input id="vta" type="date"></label></div>
+<p class="note" id="nota" role="status">Las fechas son opcionales. Se imprimen en el dorso.</p>
 <button type="button" id="p">Imprimir o guardar PDF</button>
 <a class="b" id="ver" target="_blank" rel="noopener">Probar lo que abre el QR</a>
 </form>
 <div class="pv">
 <section class="card a"><svg viewBox="0 0 106 156" fill="none" aria-hidden="true"><path d="M14 72C34 40 62 76 84 38" stroke="#d4b483" stroke-width=".7" stroke-linecap="round" stroke-dasharray=".1 2.6"/><circle cx="14" cy="72" r="1.3" fill="#d4b483"/><path d="M84 37c-3-4.500-5-6.700-5-9.500a5 5 0 0 1 10 0c0 2.800-2 5-5 9.500z" fill="#d4b483"/><circle cx="84" cy="27.500" r="1.800" fill="#0a0e1a"/></svg>
 <img src="/images/logo.png" alt="GemiCheck"><div><div class="nm" id="nm"></div><div class="ln">hay un lugar que te está esperando.</div></div></section>
-<section class="card z"><div class="t" id="t"></div><div><div class="q" id="q"></div><div class="s">Escaneá y descubrí a dónde</div></div><div class="c">WhatsApp 11 3061-5149<br>@gemicheck.turismo<br>gemicheck.com.ar</div></section>
+<section class="card z"><div><div class="t" id="t"></div><div class="fe" id="fe"></div></div><div><div class="q" id="q"></div><div class="s">Escaneá y descubrí a dónde</div></div><div class="c">WhatsApp 11 3061-5149<br>@gemicheck.turismo<br>gemicheck.com.ar</div></section>
 </div>
 </div>
 <script src="/regalo/destinos.js"></script>
@@ -59,7 +63,13 @@ button,.b{font:600 16px Inter,sans-serif;min-height:48px;border-radius:6px;borde
 {
 const $=i=>document.getElementById(i),URL_='https://www.gemicheck.com.ar/regalo/';
 $('k').innerHTML=Object.entries(DESTINOS).sort().map(([k,d])=>`<option value="${k}">${k} · ${d[0]}</option>`).join('');
-function go(){const a=[$('para').value.trim(),$('de').value.trim()],v=$('k').value;
+const MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+function fechas(a,b){const f=s=>{const[y,m,d]=s.split('-').map(Number);return{y,d,m:MES[m-1]}};
+ if(!a&&!b)return'';if(!b)return(x=>`Salida: ${x.d} de ${x.m} de ${x.y}`)(f(a));if(!a)return'';const i=f(a),v=f(b);if(a===b)return`${i.d} de ${i.m} de ${i.y}`;
+ return`Del ${i.d}${i.m===v.m&&i.y===v.y?'':' de '+i.m}${i.y===v.y?'':' de '+i.y+'\n'} al ${v.d} de ${v.m} de ${v.y}`}
+function go(){const ida=$('ida').value,vta=$('vta').value,mal=vta&&!ida?'Falta la fecha de ida.':ida&&vta&&vta<ida?'La vuelta es anterior a la ida. Revisá las fechas.':'';
+ $('nota').textContent=mal||'Las fechas son opcionales. Se imprimen en el dorso.';$('nota').className=mal?'note mal':'note';$('p').disabled=!!mal;$('p').style.opacity=mal?.45:1;$('fe').textContent=mal?'':fechas(ida,vta);
+const a=[$('para').value.trim(),$('de').value.trim()],v=$('k').value;
  const q=qrcode(0,'Q');q.addData(URL_+'?v='+v);q.make();$('q').innerHTML=q.createSvgTag({scalable:true,margin:0}).replace(/fill="white"/,'fill="#f6efe3"').replace(/fill="black"/,'fill="#0a0e1a"');
  $('nm').textContent=a[0]+',';$('nm').style.fontSize=a[0].length>9?(a[0].length>15?'9mm':'11.5mm'):'';
  $('t').textContent=(a[1]||'Alguien')+(/ y |,/.test(a[1])?' te regalaron un viaje':' te regaló un viaje');
