@@ -25,14 +25,15 @@ const DESTINOS = {
 "22":["Disney",[["Magic Kingdom","El castillo, los desfiles y los fuegos de la noche."],["EPCOT","Una vuelta al mundo en un solo parque."],["Hollywood Studios","Star Wars: Galaxy's Edge y Toy Story Land."],["Animal Kingdom","Safari, el Árbol de la Vida y Pandora."]]],
 "23":["Europa Clásica",[["París","Torre Eiffel, Montmartre y las orillas del Sena."],["Venecia","El Rialto, los canales, Murano y Burano."],["Roma","El Coliseo, el Vaticano y la Fontana di Trevi."],["Barcelona","Sagrada Familia, Park Güell y la Barceloneta."]]],
 "24":["Italia y España",[["Roma","Coliseo, Foros Imperiales y una carbonara de verdad."],["Florencia","El David y el atardecer en Piazzale Michelangelo."],["Venecia","Vaporetto por el Gran Canal y un spritz en San Marcos."],["Madrid","Plaza Mayor, el Retiro y tapas en La Latina."]]],
-"25":["Londres y Europa",[["Londres","Big Ben, Tower Bridge y una tarde en Covent Garden."],["París","Llegar en tren bajo el mar y pasear de noche."],["Ámsterdam","Canales, Van Gogh y la ciudad en bici."],["Roma","Coliseo, Trastevere y un cacio e pepe."]]]
+"25":["Londres y Europa",[["Londres","Big Ben, Tower Bridge y una tarde en Covent Garden."],["París","Llegar en tren bajo el mar y pasear de noche."],["Ámsterdam","Canales, Van Gogh y la ciudad en bici."],["Roma","Coliseo, Trastevere y un cacio e pepe."]]],
+"26":["Villa Carlos Paz",[["Lago San Roque","Costanera, atardeceres sobre el agua y paseos en lancha."],["El Reloj Cucú","La foto obligada: esperar a que salga el pajarito."],["Cerro de la Cruz","Una caminata con toda la ciudad y el lago a tus pies."],["Teatro y noche","Obras de temporada en verano, casino, bares y peatonal."]]]
 };
 // Música de cada destino (carpeta musica/). Para cambiar una, reemplazar el .mp3 con el mismo nombre.
 const MUSICA = {
 "01":"mendoza","02":"lagos","03":"iguazu","04":"jujuy","05":"jujuy","06":"cordoba","07":"lagos","08":"lagos",
 "09":"patagonia","10":"patagonia","11":"patagonia","12":"mar","13":"lagos","14":"mendoza","15":"buenos-aires",
 "16":"florianopolis","17":"rio","18":"buzios","19":"punta-cana","20":"aruba","21":"cancun","22":"disney",
-"23":"europa-clasica","24":"italia-espana","25":"londres-europa"
+"23":"europa-clasica","24":"italia-espana","25":"londres-europa","26":"cordoba"
 };
 // Crédito obligatorio por licencia (CC BY 4.0). No sacarlo mientras se use ese tema.
 const CREDITO = {
